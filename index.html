@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIRAN SENSEI | JLPT N3 Master Reading Guide</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter, Noto Sans Devanagari & Noto Sans JP for crisp trilingual typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kiranNavy: '#161B2E',
+                        kiranNavyLight: '#212842',
+                        kiranRed: '#B91C2E',
+                        kiranRedHover: '#991524',
+                        kiranBg: '#F4F6FA',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'Noto Sans JP', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans JP', sans-serif;
+            background-color: #F4F6FA;
+            color: #1E293B;
+        }
+        .jp-pill {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+        }
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-card {
+            animation: fadeSlideIn 0.22s ease-out both;
+        }
+        /* JLPT Ganbarou Widget Animations */
+        @keyframes darumaRock {
+            0%, 100% { transform: rotate(-5deg) translateY(0); }
+            50% { transform: rotate(5deg) translateY(-4px); }
+        }
+        .animate-daruma {
+            animation: darumaRock 2.6s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        @keyframes sakuraDrift {
+            0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.9; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(130px) translateX(18px) rotate(180deg); opacity: 0; }
+        }
+        .sakura-petal {
+            position: absolute;
+            top: -12px;
+            pointer-events: none;
+            animation: sakuraDrift linear infinite;
+        }
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+        .animate-badge-float {
+            animation: badgeFloat 2.2s ease-in-out infinite;
+        }
+        @keyframes cheerPop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.16) rotate(-4deg); }
+            75% { transform: scale(0.96) rotate(3deg); }
+            100% { transform: scale(1); }
+        }
+        .animate-cheer-pop {
+            animation: cheerPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes sunPulse {
+            0%, 100% { transform: scale(1); opacity: 0.22; }
+            50% { transform: scale(1.08); opacity: 0.34; }
+        }
+        .animate-sun-pulse {
+            animation: sunPulse 3.6s ease-in-out infinite;
+        }
+        /* YouTube REC Mode & Teaching Highlighter */
+        body.rec-mode {
+            font-size: 1.08rem;
+        }
+        body.rec-mode .rec-hide {
+            display: none !important;
+        }
+        body.rec-mode #contentArea .text-xs {
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+        body.rec-mode #contentArea .text-sm {
+            font-size: 1.02rem;
+            line-height: 1.65;
+        }
+        body.rec-mode #contentArea h3 {
+            font-size: 1.35rem;
+        }
+        body.marker-mode .hl-target {
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><text y='18' font-size='18'>🖍️</text></svg>") 4 20, pointer;
+            transition: background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        body.marker-mode .hl-target:hover {
+            box-shadow: inset 0 0 0 2px rgba(245, 158, 11, 0.45);
+        }
+        .hl-marked {
+            background-color: #FEF08A !important;
+            border-color: #F59E0B !important;
+            color: #1E293B !important;
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-kiranRed/20 selection:text-kiranRed">
+
+    <!-- ===================================================================
+         TOP DARK NAVY HEADER (KIRAN SENSEI BRANDING)
+         =================================================================== -->
+    <header class="sticky top-0 z-40 bg-kiranNavy text-white shadow-md">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Left: Custom Kiran Sensei Logo + Title -->
+            <div class="flex items-center gap-3 min-w-0">
+                <!-- Inline SVG recreation of KIRAN SENSEI Logo -->
+                <div class="w-11 h-11 rounded-lg overflow-hidden shrink-0 border border-white/15 shadow-sm bg-[#14182D]">
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="KIRAN SENSEI Logo">
+                        <rect width="120" height="120" fill="#14182D"/>
+                        <!-- Crimson Rising Sun -->
+                        <circle cx="46" cy="46" r="28" fill="#A6192E"/>
+                        <!-- KIRAN SENSEI Text -->
+                        <text x="61" y="45" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="18.5" letter-spacing="0.8">KIRAN</text>
+                        <text x="61" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="18.5" letter-spacing="0.8">SENSEI</text>
+                        <!-- Mount Fuji Silhouette -->
+                        <path d="M10 99 L37 78 L46 78 L75 99 Z" fill="#14182D"/>
+                        <path d="M10 99 Q28 89 37 78 L41 78 L46 78 Q55 89 75 99" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M37 78 L46 78 L54 88 L49 85 L46 90 L42 84 L38 89 L35 85 L29 88 Z" fill="#FFFFFF"/>
+                        <!-- Torii Gate Silhouette -->
+                        <path d="M78 78 Q94 81 110 78 L108 83 Q94 85 80 83 Z" fill="#FFFFFF"/>
+                        <rect x="82" y="86" width="24" height="2.4" fill="#FFFFFF"/>
+                        <rect x="85" y="82" width="3" height="20" fill="#FFFFFF"/>
+                        <rect x="100" y="82" width="3" height="20" fill="#FFFFFF"/>
+                        <rect x="92.5" y="83" width="3" height="4" fill="#FFFFFF"/>
+                        <!-- Curved Ground Horizon -->
+                        <path d="M8 103 Q60 97 112 103" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- Brand Text -->
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded bg-kiranRed text-white text-[11px] font-extrabold tracking-wide">JLPT N3</span>
+                        <span class="text-xs text-slate-300 font-medium truncate">Master Reading &amp; Strategy</span>
+                    </div>
+                    <div class="flex items-baseline gap-2 mt-0.5">
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-wide text-white leading-none">KIRAN SENSEI</h1>
+                        <span class="text-slate-500 hidden sm:inline">|</span>
+                        <span class="text-xs text-slate-300 font-medium hidden sm:inline">Reading Mastery Guide (29 Topics)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Action Buttons -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <a href="https://www.youtube.com/@KiranSensei" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E51923] hover:bg-[#c8151e] text-white text-xs font-bold transition-colors shadow-sm">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                    <span>YouTube</span>
+                </a>
+                <a href="https://www.tiktok.com/@kiransensei" target="_blank" rel="noopener noreferrer"
+                   class="rec-hide inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-kiranNavyLight hover:bg-slate-700 border border-white/10 text-white text-xs font-bold transition-colors">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    <span>TikTok</span>
+                </a>
+                <button id="recModeBtn" onclick="toggleRecMode()" type="button"
+                        title="YouTube स्क्रिन रेकर्डिङ मोड (ठूलो अक्षर + सफा स्क्रिन + स्लाइड नेभिगेसन)"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-kiranNavyLight hover:bg-slate-700 border border-white/15 text-slate-100 text-xs font-bold transition-colors cursor-pointer">
+                    <span>🎬 REC Mode</span>
+                </button>
+                <button id="markerModeBtn" onclick="toggleMarkerMode()" type="button"
+                        title="पढाउँदा कुनै पनि बुँदामा क्लिक गरी पहेंलो हाइलाइट गर्नुहोस्"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-kiranNavyLight hover:bg-slate-700 border border-white/15 text-slate-100 text-xs font-bold transition-colors cursor-pointer">
+                    <span>🖍️ Marker</span>
+                </button>
+                <button id="toggleExpandBtn" onclick="toggleExpandAll()" type="button"
+                        class="rec-hide inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-kiranNavyLight hover:bg-slate-700 border border-white/10 text-slate-100 text-xs font-semibold transition-colors cursor-pointer">
+                    <span id="expandBtnText">↕ Expand All</span>
+                </button>
+                <button id="studyModeBtn" onclick="toggleFocusMode()" type="button"
+                        class="rec-hide inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-kiranRed hover:bg-kiranRedHover text-white text-xs font-bold transition-colors shadow-sm cursor-pointer">
+                    <span>📖 Study Mode</span>
+                </button>
+                <button onclick="requestResetProgress()" type="button"
+                        class="rec-hide inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-kiranNavyLight hover:bg-slate-700 border border-white/10 text-slate-200 text-xs font-semibold transition-colors cursor-pointer">
+                    <span>↺ Reset</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================
+         SUB-HEADER SECTION FILTER BAR (WHITE STRIP WITH PILLS)
+         =================================================================== -->
+    <div class="bg-white border-b border-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+            <!-- Row 1: Horizontal Section Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1 shrink-0 mr-1">
+                    <svg class="w-3.5 h-3.5 text-slate-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z" clip-rule="evenodd"/></svg>
+                    SECTION:
+                </span>
+                <button id="tab-types" onclick="switchSection('types')" type="button" class="section-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer">
+                    1. प्रश्नका प्रकारहरू (Types 1–8)
+                </button>
+                <button id="tab-patterns" onclick="switchSection('patterns')" type="button" class="section-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer">
+                    2. लुकेका ढाँचाहरू (5 Patterns)
+                </button>
+                <button id="tab-pitfalls" onclick="switchSection('pitfalls')" type="button" class="section-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer">
+                    3. खतरनाक पासोहरू (10 Traps)
+                </button>
+                <button id="tab-clues" onclick="switchSection('clues')" type="button" class="section-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer">
+                    4. संकेत शब्दहरू (Clues A–F)
+                </button>
+            </div>
+
+            <!-- Row 2: Search Input + Utility Pills (Saved, Remaining, All Topics) -->
+            <div class="rec-hide flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                <!-- Compact Search Box -->
+                <div class="relative flex-1 min-w-[200px] max-w-md">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input id="searchInput" type="text" oninput="handleSearch(this.value)"
+                           placeholder="खोज्नुहोस् (जस्तै: なぜなら, しかし, 古民家, Trap)..."
+                           class="w-full pl-9 pr-8 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-kiranRed/20 focus:border-kiranRed transition-all">
+                    <button id="clearSearchBtn" onclick="clearSearch()" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold cursor-pointer">✕</button>
+                </div>
+
+                <!-- Right Utility Pills -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button id="filterSavedBtn" onclick="toggleQuickFilter('saved')" type="button"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50/70 hover:bg-amber-100/70 text-amber-800 text-xs font-bold transition-colors cursor-pointer">
+                        <span>🔖</span>
+                        <span>Saved (<span id="savedCountBadge">0</span>)</span>
+                    </button>
+                    <button id="filterUnmasteredBtn" onclick="toggleQuickFilter('unmastered')" type="button"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50/70 hover:bg-rose-100/70 text-kiranRed text-xs font-bold transition-colors cursor-pointer">
+                        <span>📌</span>
+                        <span>बाँकी (<span id="remainingCountBadge">29</span>)</span>
+                    </button>
+                    <button onclick="openTopicsModal()" type="button"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-kiranNavy hover:bg-kiranNavyLight text-white text-xs font-bold transition-colors shadow-sm cursor-pointer">
+                        <span>☰</span>
+                        <span>All Topics (1–29)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         MAIN 3-COLUMN FULL-WIDTH DASHBOARD CONTAINER
+         =================================================================== -->
+    <main class="max-w-[1600px] mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_300px] gap-5 items-start">
+
+        <!-- LEFT STICKY SIDEBAR: Quick Topic Navigator + Section Progress -->
+        <aside class="hidden lg:flex flex-col gap-4 sticky top-[72px] max-h-[calc(100vh-88px)] overflow-y-auto pr-1">
+            <!-- Current Section Quick Navigation -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 id="leftNavHeading" class="text-xs font-extrabold uppercase tracking-wider text-kiranRed">
+                        द्रुत नेभिगेसन (Quick Jump)
+                    </h2>
+                    <span id="leftNavCount" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">8</span>
+                </div>
+                <div id="leftTopicNav" class="space-y-1.5"></div>
+            </div>
+
+            <!-- Section-by-Section Progress Breakdown -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-kiranRed mb-3">
+                    अध्ययन प्रगति (By Section)
+                </h2>
+                <div id="leftSectionStats" class="space-y-3"></div>
+            </div>
+        </aside>
+
+        <!-- CENTER MAIN COLUMN: Progress Card + Study Content -->
+        <div class="min-w-0">
+            <!-- Inline Reset Confirmation Banner (No alert/confirm dialogs) -->
+            <div id="resetConfirmBar" class="hidden mb-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <p class="text-xs sm:text-sm text-rose-900 font-medium">
+                    के तपाईं सबै अध्ययन प्रगति (Mastered) र Saved बुकमार्कहरू रिसेट गर्न चाहनुहुन्छ?
+                </p>
+                <div class="flex items-center gap-2">
+                    <button onclick="confirmResetProgress()" type="button" class="px-3 py-1.5 rounded-lg bg-kiranRed hover:bg-kiranRedHover text-white text-xs font-bold cursor-pointer">
+                        हो, रिसेट गर्नुहोस्
+                    </button>
+                    <button onclick="cancelResetProgress()" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+                        रद्द गर्नुहोस्
+                    </button>
+                </div>
+            </div>
+
+            <!-- Floating Progress Status Card -->
+            <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm px-5 py-3.5 mb-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2.5">
+                    <div class="flex items-center gap-2 font-semibold text-slate-700">
+                        <span class="w-2.5 h-2.5 rounded-full bg-kiranRed inline-block"></span>
+                        <span id="sectionStatusLabel">Section 1: प्रश्नका प्रकारहरू (8 Types)</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-slate-600 font-medium">
+                        <span>Mastered: <strong id="progressText" class="text-slate-900">0/29</strong></span>
+                        <span class="text-slate-300">|</span>
+                        <span>Completion: <strong id="progressPctText" class="text-emerald-600">0%</strong></span>
+                    </div>
+                </div>
+                <!-- Slim Crimson Progress Track -->
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="progressBarFill" class="h-full bg-kiranRed rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </section>
+
+            <!-- Dynamic Cards Container -->
+            <div id="contentArea" class="space-y-4"></div>
+
+            <!-- Slide Navigation Bar (Active in Focus Mode & REC Mode) -->
+            <div id="slideNavBar" class="hidden mt-4 bg-white rounded-2xl border border-slate-200 shadow-sm px-4 py-3 flex items-center justify-between gap-3">
+                <button id="prevTopicBtn" onclick="stepTopic(-1)" type="button"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+                    <span>← अघिल्लो (Prev)</span>
+                </button>
+                <div class="text-center">
+                    <div id="slideCounterText" class="text-xs sm:text-sm font-extrabold text-kiranRed">1 / 8</div>
+                    <div class="text-[10px] text-slate-400 hidden sm:block">किबोर्ड ← / → प्रयोग गर्न सकिन्छ</div>
+                </div>
+                <button id="nextTopicBtn" onclick="stepTopic(1)" type="button"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-kiranRed hover:bg-kiranRedHover disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold transition-colors shadow-sm cursor-pointer">
+                    <span>अर्को (Next) →</span>
+                </button>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden py-14 text-center bg-white rounded-2xl border border-slate-200 shadow-sm">
+                <div class="text-4xl mb-2">🔍</div>
+                <h3 class="text-base font-bold text-kiranRed">कुनै परिणाम भेटिएन</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                    अर्को शब्द खोज्नुहोस् वा फिल्टर हटाएर हेर्नुहोस्।
+                </p>
+                <button onclick="clearAllFilters()" type="button" class="mt-4 px-4 py-2 rounded-lg bg-kiranRed hover:bg-kiranRedHover text-white text-xs font-bold cursor-pointer">
+                    फिल्टर हटाउनुहोस्
+                </button>
+            </div>
+        </div>
+
+        <!-- RIGHT STICKY SIDEBAR: JLPT 試験をがんばろう！合格を目指そう！ -->
+        <aside class="hidden xl:flex flex-col gap-4 sticky top-[72px] max-h-[calc(100vh-88px)] overflow-y-auto pl-1 pb-4">
+            <!-- Dedicated Full-Feature JLPT Ganbarou Animated Card -->
+            <div onclick="cycleGanbarouCheer()" title="क्लिक गरी उत्साह थप्नुहोस्!"
+                 class="shrink-0 relative overflow-hidden rounded-2xl bg-gradient-to-b from-kiranNavy via-[#1D2340] to-kiranRed p-5 text-white shadow-lg border border-white/15 cursor-pointer select-none group transition-transform active:scale-[0.99]">
+                <!-- Soft Pulsing Rising Sun Backdrop -->
+                <div class="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-44 rounded-full bg-kiranRed blur-xl animate-sun-pulse"></div>
+
+                <!-- Drifting Sakura Petals -->
+                <span class="sakura-petal text-pink-200/85 text-sm" style="left: 10%; animation-duration: 5.2s; animation-delay: 0s;">🌸</span>
+                <span class="sakura-petal text-pink-300/80 text-xs" style="left: 36%; animation-duration: 6.1s; animation-delay: 1.4s;">🌸</span>
+                <span class="sakura-petal text-pink-200/80 text-xs" style="left: 68%; animation-duration: 4.9s; animation-delay: 0.7s;">🌸</span>
+                <span class="sakura-petal text-pink-300/85 text-sm" style="left: 86%; animation-duration: 5.7s; animation-delay: 2.3s;">🌸</span>
+
+                <div class="relative z-10 flex flex-col items-center text-center">
+                    <!-- Top Floating Badge -->
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-extrabold tracking-wider uppercase animate-badge-float">
+                        ✨ JLPT N3 絶対合格 ✨
+                    </span>
+
+                    <!-- Animated Daruma Doll Centerpiece -->
+                    <div id="darumaAvatar" class="mt-4 mb-3 w-24 h-24 rounded-full bg-white/10 border-2 border-amber-300/35 flex items-center justify-center shadow-inner">
+                        <svg viewBox="0 0 80 80" class="w-20 h-20 animate-daruma drop-shadow-lg" xmlns="http://www.w3.org/2000/svg" aria-label="Daruma Good Luck Doll">
+                            <!-- Body -->
+                            <ellipse cx="40" cy="44" rx="28" ry="30" fill="#D91E36"/>
+                            <ellipse cx="40" cy="44" rx="28" ry="30" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-opacity="0.55"/>
+                            <!-- Face Oval -->
+                            <ellipse cx="40" cy="34" rx="18" ry="13" fill="#FFF7ED"/>
+                            <!-- Eyebrows -->
+                            <path d="M27 29 Q32 25 36 28" fill="none" stroke="#161B2E" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M44 28 Q48 25 53 29" fill="none" stroke="#161B2E" stroke-width="2.6" stroke-linecap="round"/>
+                            <!-- Eyes -->
+                            <circle cx="33" cy="34" r="3.2" fill="#161B2E"/>
+                            <circle cx="32" cy="33" r="1" fill="#FFFFFF"/>
+                            <circle cx="47" cy="34" r="3.2" fill="#161B2E"/>
+                            <circle cx="46" cy="33" r="1" fill="#FFFFFF"/>
+                            <!-- Smile -->
+                            <path d="M31 41 Q40 44.5 49 41" fill="none" stroke="#161B2E" stroke-width="2.2" stroke-linecap="round"/>
+                            <!-- Gold Accent & Kanji 合格 -->
+                            <path d="M24 56 Q40 62 56 56" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+                            <text x="40" y="67" text-anchor="middle" fill="#FDE68A" font-family="Noto Sans JP, sans-serif" font-weight="800" font-size="11.5">合格</text>
+                        </svg>
+                    </div>
+
+                    <!-- Main Japanese Slogans -->
+                    <h2 id="ganbarouJp" class="jp-pill text-xl font-extrabold text-white tracking-wide leading-snug drop-shadow-xs">
+                        JLPT 試験をがんばろう！
+                    </h2>
+                    <p id="ganbarouSubJp" class="jp-pill text-base font-extrabold text-amber-300 mt-1 tracking-wide">
+                        合格を目指そう！
+                    </p>
+                    <p class="text-[11px] font-semibold text-white/75 tracking-wider uppercase mt-0.5">
+                        Shiken wo Ganbarou • Goukaku wo Mezasou
+                    </p>
+
+                    <!-- Nepali Motivation Quote Box -->
+                    <div class="mt-3.5 w-full rounded-xl bg-black/20 border border-white/15 px-3.5 py-2.5">
+                        <p id="ganbarouNe" class="text-xs text-rose-50 font-medium leading-relaxed">
+                            हरेक दिन थोरै अभ्यासले JLPT N3 मा पक्का सफलता दिलाउँछ!
+                        </p>
+                    </div>
+
+                    <!-- Live N3 Readiness Meter -->
+                    <div class="mt-3.5 w-full rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5 text-left">
+                        <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
+                            <span class="text-amber-200">🎯 合格ロード (Pass Meter)</span>
+                            <span id="sidebarPassPct" class="text-white">0%</span>
+                        </div>
+                        <div class="w-full h-2 bg-black/30 rounded-full overflow-hidden">
+                            <div id="sidebarPassBar" class="h-full bg-gradient-to-r from-amber-300 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Cheer Trigger -->
+                    <div class="mt-3.5 w-full pt-2.5 border-t border-white/15 flex items-center justify-between text-[11px] text-white/85">
+                        <span>🔥 KIRAN SENSEI 応援</span>
+                        <span class="font-bold text-amber-200 group-hover:underline">अर्को सन्देश →</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compact Golden Rule Card -->
+            <div class="shrink-0 bg-kiranNavy text-white rounded-2xl p-4 shadow-sm border-l-4 border-kiranRed">
+                <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-sm">🏆</span>
+                    <h2 class="text-xs font-extrabold uppercase tracking-wider text-white">JLPT N3 सुनौलो नियम</h2>
+                </div>
+                <p class="jp-pill text-xs font-bold bg-white/10 px-2.5 py-2 rounded-lg border border-white/10 leading-relaxed">
+                    『自分の知識や常識ではなく、文章に書いてある情報をもとに答える』
+                </p>
+            </div>
+
+            <!-- Live Saved Bookmarks Card (Hidden in REC Mode to leave clean Facecam Safe Zone) -->
+            <div class="rec-hide shrink-0 bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-xs font-extrabold uppercase tracking-wider text-kiranRed">🔖 Saved Bookmarks</h2>
+                    <span id="rightSavedCount" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">0</span>
+                </div>
+                <div id="rightSavedList" class="space-y-1.5 text-xs"></div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- ===================================================================
+         ALL TOPICS QUICK-JUMP MODAL
+         =================================================================== -->
+    <div id="topicsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeTopicsModal(event)">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[82vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+            <div class="px-5 py-3.5 bg-kiranNavy text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-sm font-extrabold">All Reading Topics Index (1–29)</h3>
+                    <p class="text-[11px] text-slate-300">जुनसुकै टपिकमा क्लिक गरी सिधै जानुहोस्</p>
+                </div>
+                <button onclick="closeTopicsModal()" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-bold cursor-pointer">✕</button>
+            </div>
+            <div id="topicsModalBody" class="p-5 overflow-y-auto space-y-5"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="max-w-[1600px] mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-400 border-t border-slate-200/70 mt-6">
+        <strong class="text-slate-600">KIRAN SENSEI</strong> • JLPT N3 Master Reading Guide • अध्ययन प्रगति स्वतः तपाईंको ब्राउजरमा सुरक्षित हुन्छ।
+    </footer>
+
+    <!-- ===================================================================
+         APPLICATION DATA & LOGIC
+         =================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+           DATA: ALL 4 SECTIONS (29 TOPICS)
+           ------------------------------------------------------------------- */
+        const SECTIONS_META = {
+            types: {
+                key: 'types',
+                title: 'Section 1: प्रश्नका प्रकारहरू (8 Types)',
+                shortTitle: '1. प्रश्नका प्रकारहरू',
+                navHeading: 'प्रश्नका प्रकारहरू (Types 1–8)',
+                total: 8
+            },
+            patterns: {
+                key: 'patterns',
+                title: 'Section 2: प्रश्नभित्र लुकेका ढाँचाहरू (5 Patterns)',
+                shortTitle: '2. लुकेका ढाँचाहरू',
+                navHeading: 'लुकेका ढाँचाहरू (5 Patterns)',
+                total: 5
+            },
+            pitfalls: {
+                key: 'pitfalls',
+                title: 'Section 3: JLPT N3 का खतरनाक पासोहरू (10 Traps)',
+                shortTitle: '3. खतरनाक पासोहरू',
+                navHeading: 'खतरनाक पासोहरू (Traps 1–10)',
+                total: 10
+            },
+            clues: {
+                key: 'clues',
+                title: 'Section 4: संकेत शब्दहरू — Context Clues (Categories A–F)',
+                shortTitle: '4. संकेत शब्दहरू',
+                navHeading: 'संकेत शब्दहरू (Clues A–F)',
+                total: 6
+            }
+        };
+
+        const DATA = {
+            types: [
+                {
+                    id: 'type-1',
+                    badge: 'TYPE 1 — Direct Information / 具体的な情報',
+                    shortLabel: 'TYPE 1: प्रत्यक्ष सूचना',
+                    title: 'प्रत्यक्ष सूचना र विस्तृत विवरण',
+                    subtitle: 'गद्यांशमा स्पष्ट लेखिएको जानकारी सिधै खोजेर मिलाउने प्रश्न',
+                    patterns: [
+                        '～は、どのようなものか (कस्तो चिज हो?)',
+                        '～について、合っているものはどれか (कुन सही छ?)',
+                        '～の結果、何がわかったか (नतिजामा के थाहा भयो?)',
+                        'どのような特徴があるか (कस्तो विशेषता छ?)'
+                    ],
+                    tested: 'विद्यार्थीले आफ्नै व्याख्या बनाउनु पर्दैन; गद्यांशमा स्पष्ट लेखिएको वाक्य खोजेर सही विकल्पसँग मिलाउनुपर्छ।',
+                    stepsTitle: 'हल गर्ने ६ चरण',
+                    steps: [
+                        'प्रश्न ध्यानपूर्वक पढ्ने',
+                        'मुख्य शब्द (Keyword) चिन्ने',
+                        'सो शब्द भएको अनुच्छेद खोज्ने',
+                        'त्यसको १ वाक्य अगाडि र पछाडि पढ्ने',
+                        'चारवटै विकल्पसँग तुलना गर्ने',
+                        'पूर्ण अर्थ मिल्ने विकल्प छान्ने'
+                    ],
+                    examples: [
+                        '未利用魚 प्रश्न 1: रेस्टुरेन्टमा कस्तो माछा पाइन्छ (सामान्य कम, अनौठो धेरै)',
+                        '古民家 प्रश्न 1: T गाउँका पुराना घरको अवस्था',
+                        'スポーツ経営 प्रश्न 2: स्टेडियमको सुधार',
+                        '靴の会社 प्रश्न 2: अनुसन्धानबाट पत्ता लागेको कुरा',
+                        'माछाको संख्या उदाहरण: समुद्रमा ३,०००+ प्रकारका माछा पाइन्छन् (उपलब्ध संख्या), तर जापानीले प्रायः ८० प्रकार मात्र खान्छन् (खाने संख्या) — यी दुई संख्यामा झुक्किनु हुँदैन।'
+                    ],
+                    pitfalls: [
+                        'Trap 1: मुख्य शब्द भएको वाक्य मात्र पढेर वरपरको सन्दर्भ नपढ्नु।',
+                        'Trap 2: गद्यांशको एउटा शब्द मिल्यो भन्दैमा गलत अर्थ दिने विकल्प छान्नु।',
+                        'Trap 3: उस्तै देखिने तथ्यमा झुक्किनु (3,000 vs 80)।',
+                        'Trap 4: नकारात्मक रूप (あまり～ない, ほとんど～ない, 全く～ない, ～しかない, ～だけ) लाई ध्यान नदिनु।'
+                    ],
+                    tip: 'संख्या, मिति, प्रतिशत, कसले के गर्‍यो, के बदलियो र के बदलिएन — उत्तर प्रमाणित गर्ने वाक्य औंल्याउन सक्नुपर्छ।'
+                },
+                {
+                    id: 'type-2',
+                    badge: 'TYPE 2 — Reference / 指示語',
+                    shortLabel: 'TYPE 2: संकेत शब्द',
+                    title: 'संकेत शब्दका प्रश्नहरू (これ・それ・そのようなこと)',
+                    subtitle: 'रेखांकित संकेत शब्दले गद्यांशको कुन कुरा वा पूरै विचारलाई औंल्याएको छ भनी पत्ता लगाउने',
+                    patterns: [
+                        '～とあるが、何を指しているか (केलाई औंल्याएको छ?)',
+                        'そのような人とは、どのような人か (त्यस्तो मान्छे कस्तो हो?)',
+                        'この考え方とは (यो सोचाइ भनेको के हो?)',
+                        'これとは何か'
+                    ],
+                    clues: ['これ', 'それ', 'あれ', 'この', 'その', 'あの', 'こう', 'そう', 'そのような', 'このような', 'そんなこと', 'この考え方', 'その結果'],
+                    stepsTitle: 'हल गर्ने ३-चरण विधि (3-Step Method)',
+                    steps: [
+                        'Step 1: संकेत शब्द चिन्ने (जस्तै: そんなこと)।',
+                        'Step 2: पछाडि फर्केर हेर्ने (प्रायः ठीक अघिल्लो १–३ वाक्यभित्र उत्तर हुन्छ: जुत्ता एकापट्टिको मात्र पनि किन्न मिल्ने बनाइयो)।',
+                        'Step 3: संकेत शब्दको ठाउँमा वास्तविक अर्थ राखेर वाक्य पढ्ने (「片方ずつでも靴を売ること」をしたら経営がうまくいかなくなると反対された)।'
+                    ],
+                    examples: [
+                        'そのような人 (古民家): मर्मत गरिएको घरको महत्त्व बुझेर किन्ने मान्छे',
+                        'この考え方 (スポーツ): निःशुल्क टिकटमा आएका दर्शकले अर्को पटक टिकट किन्नेछन् भन्ने सोच',
+                        'そんなこと (靴の会社): जुत्ता एकापट्टिको मात्र पनि बेच्ने काम',
+                        'そう感じている (みんなの庭): भविष्यमा सहर अझ राम्रो बनाउने छलफल हुन सक्ने महसुस'
+                    ],
+                    tip: 'नजिकैको एउटा नाम (Noun) मात्र नछानी पूरै वाक्य वा विचार छान्नुपर्छ र काम कसले गरिरहेको छ (कर्ता) ख्याल गर्नुपर्छ।'
+                },
+                {
+                    id: 'type-3',
+                    badge: 'TYPE 3 — Reason & Purpose / なぜ・どうして',
+                    shortLabel: 'TYPE 3: कारण र उद्देश्य',
+                    title: 'कारण र उद्देश्यका प्रश्नहरू',
+                    subtitle: 'कुनै घटना किन भयो (कारण) वा के हासिल गर्न गरियो (उद्देश्य) भनी सोध्ने प्रश्न',
+                    patterns: [
+                        'なぜか',
+                        'どうして～したのか',
+                        '～のはなぜか',
+                        '何のために～したのか',
+                        'どうして～ことにしたのか'
+                    ],
+                    tested: '२ उप-प्रकार: (A) कारण (原因・理由: किन त्यस्तो भयो?) र (B) उद्देश्य (目的: के लक्ष्य हासिल गर्न त्यो काम गरियो?)। तार्किक शृङ्खला: १. कारण/उद्देश्य → २. कार्य → ३. नतिजा (यी तीनलाई मिसाउनु हुँदैन)।',
+                    clues: ['～ので', '～から', '～ために', '～ように', '～ことにした', '～と思った/考えた', '～をきっかけに', '～のおかげで', '～せいで', 'そこで/それで'],
+                    examples: [
+                        '未利用魚: आमाबुबाले किन रेस्टुरेन्ट लगे? → स्वाद र महत्त्व बुझाउन',
+                        '靴の会社: किन वृद्धको जुत्ता बनायो? → केयर सेन्टरका प्रमुखले वृद्ध लड्ने समस्याबारे परामर्श गरेकोले',
+                        'オートバイ: किन पटक-पटक धन्यवाद भन्यो? → अरू पसलले अस्वीकार गरेको बाइक बनाइदिएकोले',
+                        'みんなの庭: कावामुरा किन सहभागी भए? → फराकिलो ठाउँमा तरकारी र फूल रोप्न'
+                    ],
+                    pitfalls: [
+                        'कारण र नतिजा साटिनु (जुत्ता बनाउनुको कारण परामर्श हो, पछि धेरै बिक्री हुनु होइन)।',
+                        'वास्तविक जीवनमा तार्किक लागे पनि गद्यांशमा नलेखिएको कारण छान्नु।',
+                        'अर्कै पात्रको कारणसँग झुक्किनु (आमाबुबाको उद्देश्य vs लेखकको पछिको रुचि)।',
+                        'उद्देश्य (目的: युवा कालीगढ बढाउनु) र माध्यम (手段: १ वर्षे तालिम चलाउनु) बीच झुक्किनु।'
+                    ],
+                    tip: 'कारण सोधेको छ कि उद्देश्य सोधेको छ स्पष्ट छुट्याउनुहोस्।'
+                },
+                {
+                    id: 'type-4',
+                    badge: 'TYPE 4 — Paraphrasing / 言い換え・同義表現',
+                    shortLabel: 'TYPE 4: समान अर्थ',
+                    title: 'अर्को शब्दमा रूपान्तरण / समान अर्थ',
+                    subtitle: 'गद्यांशको वाक्यलाई फरक शब्द वा व्याकरण प्रयोग गरी उही अर्थमा व्यक्त गरिएको विकल्प चिन्ने',
+                    patterns: [
+                        '～と同じ意味のものはどれか',
+                        '内容として合っているのはどれか',
+                        '～を説明しているものはどれか',
+                        '文章の内容と一致しているものはどれか'
+                    ],
+                    examples: [
+                        'できるだけ使って ＝ 可能な限り利用して (सकेसम्म प्रयोग गरेर)',
+                        '売れるようになる ＝ 商品として価値が認められる (व्यापारिक मूल्य पाउनु)',
+                        '買ってくれる人 ＝ 購入する人 (किन्ने मान्छे)',
+                        '世話をする時間とお金がかかる ＝ 管理のための時間や費用が必要になる',
+                        '友達がたくさんできた ＝ 交流する人が増えた (घुलमिल हुने मान्छे बढ्नु)',
+                        '体の調子が悪いと言う人が減った ＝ 健康状態が改善した (स्वास्थ्यमा सुधार)',
+                        '町をもっと住みやすくする ＝ 生活環境をより良くする'
+                    ],
+                    clues: ['増える vs 減る', '多い vs 少ない', '以上 vs 以下', 'だけ vs しか～ない', '必ず vs 必ずしも～ない', '～ようになる vs ～なくなる', 'すべて vs 一部', '変わる vs 変わらない'],
+                    pitfalls: [
+                        'Almost-Correct Trap: वाक्यको अधिकांश भाग मिलाएर एउटा मुख्य कुरा उल्ट्याउने (जस्तै 古民家 मा: पुरानो काठ प्रयोग गरी भित्ता र हिटर नयाँ राख्ने कुरालाई उल्ट्याएर "नयाँ काठ प्रयोग गरी हिटर पुरानै राख्ने" भन्नु)।'
+                    ],
+                    tip: 'वाक्यलाई साना टुक्रामा विभाजन गरी कर्ता, क्रिया, कर्म, परिमाण र दिशा भिडाउने। एउटा मात्र सानो अंश फरक परेमा सो विकल्प तुरुन्तै हटाउने!'
+                },
+                {
+                    id: 'type-5',
+                    badge: 'TYPE 5 — Sequence, Time & Situation / 時間・順序',
+                    shortLabel: 'TYPE 5: समय र क्रम',
+                    title: 'घटनाको क्रम, समय र अवस्था',
+                    subtitle: 'भूत, वर्तमान र भविष्यका घटनाहरूको सही क्रम र समय पत्ता लगाउने प्रश्न',
+                    patterns: [
+                        '～したのはいつか (कहिले गरियो?)',
+                        'その前に何があったか (त्यसअघि के भयो?)',
+                        '～する前は、どのような状態だったか (त्यसअघिको अवस्था कस्तो थियो?)',
+                        '現在、どうしているか (अहिले के गर्दैछ?)',
+                        'これからどうしようと思っているか (अब के गर्ने सोच छ?)'
+                    ],
+                    clues: ['先週', '先月', '以前', '昔', '～年前', '～後', '～以来', '～まで', '～てから', 'その後', 'しばらくして', '最近', '現在・今', 'これから', '将来', 'まだ', 'すでに・もう'],
+                    examples: [
+                        'オートバイ: २० वर्षअघि यात्राको तेस्रो दिन बिहान बाइक बिग्रियो → ग्यालोन पसलले बनायो → गत महिना (先月) नयाँ बाइक किन्यो (先月 र 20年前 बीच झुक्किनु हुँदैन!)।',
+                        '大山先生 को चिठी: स्नातकको १० वर्षपछिको रियुनियनमा भेट + त्यसयता ४ वर्ष बित्यो = अन्तिम भेट ४ वर्षअघि (स्नातक भएको १०+४=१४ वर्षअघि)।',
+                        '電気のろうそく: हरेक वर्ष फरक उपहार → साथीबाट मैनबत्ती पायो → आगो र बिरालोको डर → क्याटलगमा विद्युतीय मैनबत्ती भेट्यो → अहिले थप प्रकार खोजेर छान्ने सोच।'
+                    ],
+                    tip: 'गद्यांशमा धेरै समय उल्लेख भएमा उत्तर दिनुअघि मनमा वा कागजमा छोटो Timeline बनाउने। सुरुको सोचाइ र अहिलेको नवीनतम निर्णय (Present intention) बीच नझुक्किने।'
+                },
+                {
+                    id: 'type-6',
+                    badge: 'TYPE 6 — Inference & Intention / 推測・筆者の考え',
+                    shortLabel: 'TYPE 6: लेखकको विचार',
+                    title: 'अनुमान र लेखकको विचार/उद्देश्य',
+                    subtitle: 'लेखकको वर्तमान सोचाइ, भावना, निष्कर्ष वा अब गर्ने काम पत्ता लगाउने चुनौतीपूर्ण प्रश्न',
+                    patterns: [
+                        '～について、筆者はどう考えているか',
+                        '「私」は今、どう思っているか',
+                        'これからどうしようと思っているか',
+                        '筆者が最も伝えたいことは何か'
+                    ],
+                    stepsTitle: 'लेखकको सोच विकास हुने ४ चरण',
+                    steps: [
+                        'सुरुको अवस्था / समस्या',
+                        'नयाँ जानकारी वा अनुभव',
+                        'सोचाइमा परिवर्तन (Change of thinking)',
+                        'हालको विचार वा भविष्यको योजना'
+                    ],
+                    clues: ['しかし', 'ところが', 'だが', 'でも', '実は', 'そこで', 'それでも', 'やはり', '～と思う', '～と感じる', '～に違いない', '～かもしれない', '～てみよう', '～ことにした', '～つもりだ', '～たい'],
+                    examples: [
+                        '未利用魚: इन्टरनेटमा किन्न पाइने माछा खोज्ने।',
+                        '古民家: पुराना घर मर्मत गरी पुनः प्रयोग गर्नुपर्छ।',
+                        '包丁産業: परम्परागत चक्कु बनाउने सीप जोगाउनुपर्छ।',
+                        '持たない生活: यो जीवनशैली आफ्नै कोठामा मात्र लागू गर्ने (सन्तुलित निष्कर्ष)।',
+                        'ろうそく: विद्युतीय मैनबत्तीका प्रकारबारे अझै खोजबिन गरेर छान्ने।',
+                        '睡眠: सुत्नुअघि मनतातो पानीमा आरामले नुहाउने।'
+                    ],
+                    tip: '「もう少し調べてみようと思う」 को अर्थ "थप खोजबिन गर्ने विचार छ" हो, "किन्ने निर्णय गरिसक्यो" होइन! अतिवादी विकल्पको सट्टा सन्तुलित निष्कर्ष छान्नुपर्छ।'
+                },
+                {
+                    id: 'type-7',
+                    badge: 'TYPE 7 — Blank & Conclusion / 文の空欄補充',
+                    shortLabel: 'TYPE 7: खाली ठाउँ र निष्कर्ष',
+                    title: 'खाली ठाउँ र निष्कर्ष भर्ने प्रश्न',
+                    subtitle: 'गद्यांशको अन्त्यमा रहेको（　　）मा पूरै लेखको सन्देश मिल्ने वाक्य राख्ने प्रश्न',
+                    patterns: [
+                        '（　　　）に入れるのに最もよいものはどれか',
+                        '文の最後に入る最も適切なものはどれか'
+                    ],
+                    stepsTitle: 'हल गर्ने ४ चरण',
+                    steps: [
+                        'खाली ठाउँ अघिको वाक्य पढ्ने',
+                        'पछाडिको वाक्य पढ्ने',
+                        'पूरै गद्यांशको मुख्य सन्देश बुझ्ने',
+                        'संकुचित उदाहरणको सट्टा व्यापक पाठ (General lesson) दिने विकल्प छान्ने'
+                    ],
+                    examples: [
+                        '古民家 प्रश्न 4: 「Kさんの行動は、日本人に（　　　）を教えてくれているのだと思う。」→ सही उत्तर: 古い家を利用し、直して使っていくことの良さ (पुराना घरलाई सदुपयोग गरी मर्मत गरेर प्रयोग गर्दै जानुको असल पक्ष)।'
+                    ],
+                    pitfalls: [
+                        'विषयसँग मात्र सम्बन्धित तर मुख्य सन्देश नभएको वाक्य छान्नु।',
+                        'लेखकको धारणाको ठीक उल्टो कुरा छान्नु (जस्तै: पुरानो घरलाई केही नबदली जस्ताको तस्तै राख्ने)।'
+                    ],
+                    tip: 'खाली ठाउँ अघिको र पछाडिको व्याकरण सम्बन्ध (पार्टिकल र क्रिया) पनि अनिवार्य मिलाउनुहोस्।'
+                },
+                {
+                    id: 'type-8',
+                    badge: 'TYPE 8 — Main Idea & Theme / 文章全体のテーマ',
+                    shortLabel: 'TYPE 8: मुख्य विचार / थिम',
+                    title: 'मुख्य विचार र समग्र विषयवस्तु',
+                    subtitle: 'एउटा अनुच्छेद वा उदाहरण मात्र नभई पूरै गद्यांश केको बारेमा हो भनी सोध्ने प्रश्न',
+                    patterns: [
+                        'この文章全体のテーマは何か',
+                        'この文章で筆者が最も伝えたいことは何か',
+                        '文章全体の内容に合っているものはどれか'
+                    ],
+                    tested: 'हल गर्ने सूत्र: विषय (Topic) + उद्देश्य (Purpose) + मुख्य सन्देश (Message) = समग्र थिम।',
+                    examples: [
+                        'スポーツ経営 प्रश्न 4: खानेकुरा, बार्बिक्यु सिट र निःशुल्क टिकट केवल उदाहरण हुन्। समग्र थिम: 「プロスポーツの経営者が、試合会場に来る客を増やすためにしていること」।',
+                        '仕事の姿勢 प्रश्न 5: उचाइ बदल्ने डेस्क र मिटिङ उदाहरण हुन्। समग्र थिम: 「姿勢が体や仕事に与える影響」।'
+                    ],
+                    pitfalls: [
+                        'एउटा मात्र उदाहरण छान्नु (Too narrow — जस्तै खानेकुरा मात्र)।',
+                        'अति व्यापक विषय छान्नु (Too broad — जस्तै खेलकुदको बारेमा मात्र)।',
+                        'मुख्य विषय छोडेर सहायक कुरा छान्नु।',
+                        'अन्तिम अनुच्छेदको निष्कर्षलाई बेवास्ता गर्नु।'
+                    ],
+                    tip: 'पहिलो अनुच्छेदको विषय परिचय र अन्तिम अनुच्छेदको निष्कर्षलाई सँगै जोडेर हेर्दा समग्र थिम स्पष्ट हुन्छ।'
+                }
+            ],
+
+            patterns: [
+                {
+                    id: 'pat-1',
+                    badge: 'PATTERN 1 — Contrast / 対比・比較',
+                    shortLabel: '1. तुलना र भिन्नता',
+                    title: 'तुलना र भिन्नता (Contrast Questions)',
+                    subtitle: 'दुई प्रकारका वस्तु वा अवस्थाबीचको गुण र दोष नसाटिने गरी तुलना गर्ने',
+                    clues: ['一方 (अर्कोतर्फ)', '反対に (विपरीत)', 'しかし (तर)', 'それに対して (त्यसको तुलनामा)', '～より', '～ほど', '～のに対して', '～とは違って'],
+                    compare: {
+                        leftTitle: 'छिटो बढ्ने घाँस (芝生の校庭)',
+                        leftItems: ['बिग्रिएमा छिटो सप्रिने', 'पटक-पटक काट्नुपर्ने', 'समय र पैसा धेरै लाग्ने'],
+                        rightTitle: 'ढिलो बढ्ने घाँस (芝生の校庭)',
+                        rightItems: ['समय र पैसा कम लाग्ने', 'बिग्रिएमा सजिलै नसप्रिने']
+                    },
+                    tip: 'पासो सावधानी: विकल्पमा यी दुई पक्षका विशेषता आपसमा साटिदिन्छ! कुन गुण कसको हो स्पष्ट चिन्ह लगाउनुहोस्।'
+                },
+                {
+                    id: 'pat-2',
+                    badge: 'PATTERN 2 — Cause & Effect / 原因と結果',
+                    shortLabel: '2. कारण र नतिजा',
+                    title: 'कारण र नतिजा (Cause & Effect)',
+                    subtitle: 'कुन कार्यले कुन असर वा नतिजा ल्यायो भनी सही जोडा मिलाउने',
+                    clues: ['～ので', '～から', '～ため', 'その結果', 'そのため', 'すると', 'こうすることで', 'おかげで', 'せいで'],
+                    examples: [
+                        '仕事の姿勢 — लगातार बस्दा → गर्दनभन्दा माथि र घुँडाभन्दा माथि थाक्ने।',
+                        '仕事の姿勢 — लगातार उभिँदा → घुँडाभन्दा तल थाक्ने तर गर्दन नथाक्ने।',
+                        '仕事の姿勢 — उठ्ने र बस्ने पालैपालो गर्दा → पूरै शरीर खासै नथाक्ने।'
+                    ],
+                    tip: 'कुन कार्य (Cause) को कुन नतिजा (Effect) हो बाण (→) बनाएर छुट्याउँदा झुक्किने सम्भावना शून्य हुन्छ।'
+                },
+                {
+                    id: 'pat-3',
+                    badge: 'PATTERN 3 — Problem & Solution / 問題と解決策',
+                    shortLabel: '3. समस्या र समाधान',
+                    title: 'समस्या र समाधान (Problem & Solution)',
+                    subtitle: 'गद्यांशको मूल समस्या के थियो र त्यसलाई कसरी समाधान गरियो भनी बुझ्ने',
+                    tableHeaders: ['गद्यांश (Passage)', 'समस्या (Problem)', 'समाधान (Solution)'],
+                    tableRows: [
+                        ['未利用魚', 'माछाको मात्रा घट्नु र कम प्रकार खाइनु', 'प्रयोगमा नआएका माछा खाने अभियान चलाउनु'],
+                        ['古民家', 'पुराना घरहरू बेवारिसे भई भत्किनु', 'मर्मत र आधुनिक सुधार गरी पुनः प्रयोग गर्नु'],
+                        ['靴の会社', 'वृद्धहरू लड्नु र दायाँ-बायाँ खुट्टाको साइज फरक हुनु', 'सुरक्षित जुत्ता बनाई एकापट्टिको मात्र पनि बेच्नु'],
+                        ['包丁産業', 'दक्ष कालीगढको संख्या घट्नु', 'युवाहरूलाई १ वर्षे तालिम दिएर कालीगढ बनाउनु'],
+                        ['睡眠', 'राति निद्रा नलाग्नु', 'सुत्नु १ घण्टाअघि दौडिन छोडेर मनतातो पानीमा नुहाउनु'],
+                        ['持たない生活', 'घरमा सामान भरिभराउ हुनु', 'आफ्नै कोठाका अनावश्यक सामान मात्र घटाउनु']
+                    ],
+                    tip: '「そこで」 वा 「そのため」 पछि प्रायः समस्याको समाधान कदम वा नतिजा आउँछ।'
+                },
+                {
+                    id: 'pat-4',
+                    badge: 'PATTERN 4 — Fact vs Opinion / 事実と意見',
+                    shortLabel: '4. तथ्य बनाम विचार',
+                    title: 'तथ्य बनाम विचार (Fact vs Opinion)',
+                    subtitle: 'गद्यांशको वस्तुगत तथ्य र लेखकको व्यक्तिगत मूल्याङ्कन छुट्याउने',
+                    compare: {
+                        leftTitle: 'तथ्य (事実 — Fact)',
+                        leftItems: ['१३ जना तालिममा सहभागी भए', 'जुत्ता वर्षमा १.८ लाख जोर बिक्छ', 'संख्या, मिति र प्रत्यक्ष घटना'],
+                        rightTitle: 'विचार (意見 — Opinion)',
+                        rightItems: ['परम्परागत सीप जोगाउनुपर्छ (～べき)', 'कम्पनीको यो कार्यशैली प्रशंसनीय छ', '～と思う / ～と感じる / ～たい']
+                    },
+                    tip: 'लेखकको विचार सोधिएको प्रश्नमा तथ्य मात्र भएको विकल्प र तथ्य सोधिएको प्रश्नमा विचार भएको विकल्प छान्नु हुँदैन।'
+                },
+                {
+                    id: 'pat-5',
+                    badge: 'PATTERN 5 — Examples vs Main Idea / 具体例と主旨',
+                    shortLabel: '5. उदाहरण बनाम मुख्य विचार',
+                    title: 'उदाहरण बनाम मुख्य विचार (Examples vs Main Idea)',
+                    subtitle: 'उदाहरणले मुख्य विचारलाई स्पष्ट पार्छ तर उदाहरण आफैंमा पूरै गद्यांशको मुख्य थिम होइन',
+                    clues: ['例えば', '～など', 'その一つに', '具体的には'],
+                    examples: [
+                        'स्टेडियमको खानेकुरा र बार्बिक्यु सिट उदाहरण (具体例) हुन् — मुख्य विचार (主旨) चाहिँ "दर्शक बढाउने उपाय" हो।',
+                        'उचाइ बदल्ने डेस्क उदाहरण हो — मुख्य विचार चाहिँ "आसनले शरीर र काममा पार्ने प्रभाव" हो।'
+                    ],
+                    tip: 'Main Theme प्रश्नमा 例えば पछाडिको एउटा मात्र सानो उदाहरण रोज्ने गल्ती कहिल्यै नगर्नुहोस्।'
+                }
+            ],
+
+            pitfalls: [
+                {
+                    id: 'trap-1',
+                    badge: 'TRAP 1 — 反対の意味',
+                    shortLabel: 'Trap 1: उल्टो अर्थ',
+                    title: 'उल्टो अर्थ (Opposite Meaning)',
+                    subtitle: 'उही शब्द प्रयोग गरी अन्त्यमा अर्थ उल्टो बनाउने पासो',
+                    trapDetail: 'छिटो बढ्ने घाँस बिग्रिएमा 直りやすい [सजिलै ठीक हुन्छ] लाई विकल्पमा 直りにくい [ठीक हुन गाह्रो हुन्छ] बनाएर झुक्याइन्छ।',
+                    safeTip: 'वाक्यको अन्त्यमा रहेका क्रिया र प्रत्यय (～やすい / ～にくい, ～できる / ～できない) अनिवार्य जाँच्नुहोस्।'
+                },
+                {
+                    id: 'trap-2',
+                    badge: 'TRAP 2 — 部分的に正しい',
+                    shortLabel: 'Trap 2: आधा सही, आधा गलत',
+                    title: 'आधा सही, आधा गलत (Half-True Trap)',
+                    subtitle: 'सबैभन्दा खतरनाक पासो! लामो विकल्पको पहिलो भाग सही तर दोस्रो भाग गलत हुने',
+                    trapDetail: '古民家 मा: "पुराना काठ प्रयोग गर्ने [✓] तर भित्ताको रङ र हिटर पहिलेकै जस्तो राख्ने [✗]" — एउटा सानो अंश गलत भए पूरै विकल्प गलत हुन्छ!',
+                    safeTip: 'लामो विकल्पलाई २–३ टुक्रामा बाँडेर हरेक टुक्रामा ✓ वा ✗ लगाउनुहोस्।'
+                },
+                {
+                    id: 'trap-3',
+                    badge: 'TRAP 3 — 因果の逆転',
+                    shortLabel: 'Trap 3: कारण-नतिजा उल्टो',
+                    title: 'कारण र नतिजा उल्टो (Reversed Cause & Effect)',
+                    subtitle: 'कारणलाई नतिजा र नतिजालाई कारण बनाइदिने',
+                    trapDetail: '"खाने मान्छे बढेमा माछा बिक्छ" लाई उल्ट्याएर "माछा नबिक्ने हुनाले खाने मान्छे बढ्छन्" भन्नु।',
+                    safeTip: 'कुन घटना पहिले भयो (कारण) र कुन पछि भयो (नतिजा) क्रम जाँच्नुहोस्।'
+                },
+                {
+                    id: 'trap-4',
+                    badge: 'TRAP 4 — 目的と手段の混同',
+                    shortLabel: 'Trap 4: उद्देश्य र माध्यम',
+                    title: 'उद्देश्य र माध्यममा अलमल (Purpose vs Means)',
+                    subtitle: 'लक्ष्य (目的) र त्यो प्राप्त गर्ने तरिका (手段) आपसमा मिसाउने',
+                    trapDetail: '包丁 मा उद्देश्य "युवा कालीगढ बढाउनु" हो, तर माध्यम "१ वर्षे तालिम दिनु" वा नतिजा "८ जनाले जागिर पाउनु" सँग झुक्किनु।',
+                    safeTip: '"किन गरियो?" (उद्देश्य) र "कसरी गरियो?" (माध्यम) बीच स्पष्ट रेखा कोर्नुहोस्।'
+                },
+                {
+                    id: 'trap-5',
+                    badge: 'TRAP 5 — 過去と現在の混同',
+                    shortLabel: 'Trap 5: भूत र वर्तमान',
+                    title: 'भूत र वर्तमानको समय साटिनु (Past vs Present)',
+                    subtitle: 'पहिलेको घटनालाई अहिलेको वा अहिलेको घटनालाई पहिलेको बनाइदिने',
+                    trapDetail: 'オートバイ मा बाइक बिग्रिएको घटना २० वर्षअघिको हो, गत महिना (先月) को होइन।',
+                    safeTip: 'गद्यांश पढ्दा समय सूचक शब्द (先月, 20年前, 以前, 今) मा गोलो लगाउनुहोस्।'
+                },
+                {
+                    id: 'trap-6',
+                    badge: 'TRAP 6 — 最初の考え vs 変化後',
+                    shortLabel: 'Trap 6: पुरानो vs नयाँ विचार',
+                    title: 'सुरुको विचार बनाम बदलिएको विचार',
+                    subtitle: 'लेखकको सुरुको गल्ती वा सोचाइलाई अहिलेको निर्णय ठान्नु',
+                    trapDetail: '睡眠 मा सुरुमा सुत्नु १ घण्टाअघि दौडिने गल्ती गरे, तर अध्ययनपछि मनतातो पानीमा नुहाउने निर्णय गरे।',
+                    safeTip: '「最初は」 पछाडिको विचार होइन, 「今では / これからは」 पछाडिको पछिल्लो निर्णय छान्नुहोस्।'
+                },
+                {
+                    id: 'trap-7',
+                    badge: 'TRAP 7 — 具体例 vs 結論',
+                    shortLabel: 'Trap 7: उदाहरण vs निष्कर्ष',
+                    title: 'उदाहरणलाई नै समग्र निष्कर्ष ठान्नु',
+                    subtitle: 'एउटा सानो उदाहरणलाई पूरै गद्यांशको थिम वा निष्कर्ष मान्नु',
+                    trapDetail: 'स्टेडियममा खानेकुरा र बार्बिक्यु उदाहरण मात्र हुन्, समग्र थिम दर्शक बढाउने उपाय हो।',
+                    safeTip: 'समग्र थिम सोधेको प्रश्नमा उदाहरण मात्र समेट्ने साँघुरो विकल्प हटाउनुहोस्।'
+                },
+                {
+                    id: 'trap-8',
+                    badge: 'TRAP 8 — 質問とズレ',
+                    shortLabel: 'Trap 8: प्रश्न नमिल्ने तथ्य',
+                    title: 'तथ्य सही तर प्रश्नको उत्तर नहुने',
+                    subtitle: 'गद्यांशमा लेखिएको साँचो कुरा तर सोधिएको प्रश्नसँग नमिल्ने',
+                    trapDetail: '"आमाबुबाले किन रेस्टुरेन्ट लगे?" भन्दा "लेखकलाई मिरियोग्योमा चासो भएकोले" भन्नु गलत हो (चासो त रेस्टुरेन्ट गएपछि मात्र जागेको हो)।',
+                    safeTip: 'विकल्प छान्नुअघि फेरि एकपटक प्रश्नले के सोधेको हो (कर्ता र समय) पढ्नुहोस्।'
+                },
+                {
+                    id: 'trap-9',
+                    badge: 'TRAP 9 — 強すぎる表現',
+                    shortLabel: 'Trap 9: अतिवादी शब्द',
+                    title: 'अति बलियो वा कमजोर शब्द (Extreme Words)',
+                    subtitle: 'गद्यांशको सामान्य शब्दलाई विकल्पमा अति बलियो बनाएर गलत पारिन्छ',
+                    trapDetail: 'गद्यांशको 多い / たいてい (धेरैजसो) लाई विकल्पमा 必ず / すべて / 絶対に / ～しかない (सबै/अवश्य/मात्र) बनाएर गलत पारिन्छ।',
+                    safeTip: '必ず, すべて, 絶対に, 全く～ない जस्ता अतिवादी शब्द देखिएमा दोहोर्‍याएर गद्यांश जाँच्नुहोस्।'
+                },
+                {
+                    id: 'trap-10',
+                    badge: 'TRAP 10 — 書かれていない情報',
+                    shortLabel: 'Trap 10: बाहिरी अनुमान',
+                    title: 'गद्यांशमा नभएको बाहिरी कुरा थप्नु',
+                    subtitle: 'आफ्नै सामान्य ज्ञान वा तर्क प्रयोग गरेर गद्यांशमा नभएको कुरा छान्नु',
+                    trapDetail: 'वास्तविक जीवनमा जतिसुकै सही लागे पनि गद्यांशमा उल्लेख नभएको कुरा JLPT मा गलत हुन्छ।',
+                    safeTip: 'सुनौलो नियम: 『自分の知識や常識ではなく、文章に書いてある情報をもとに答える』(आफ्नो बाहिरी ज्ञान होइन, गद्यांशमा लेखिएको आधारमा मात्र उत्तर दिने)।'
+                }
+            ],
+
+            clues: [
+                {
+                    id: 'clue-a',
+                    badge: 'CATEGORY A — 理由・原因・結果',
+                    shortLabel: 'Cat A: कारण र परिणाम',
+                    title: 'A. कारण र परिणाम देखाउने expressions',
+                    subtitle: 'मुख्य कुरा: किन भयो? त्यसपछि के भयो?',
+                    rows: [
+                        ['なぜなら', 'कुनै विचार वा निष्कर्ष', 'त्यसको कारण'],
+                        ['～ため', 'कारण वा उद्देश्यको सन्दर्भ', 'कारण वा उद्देश्यसँग जोडिएको मुख्य कुरा'],
+                        ['～ので', 'कारण', 'त्यसको परिणाम वा निर्णय'],
+                        ['～から', 'कारण', 'त्यसको परिणाम, अनुरोध वा निर्णय'],
+                        ['そのため', 'कारण वा समस्या', 'त्यसको परिणाम'],
+                        ['それで', 'कुनै घटना वा कारण', 'त्यसको परिणाम'],
+                        ['そこで', 'समस्या वा परिस्थिति', 'त्यसको समाधानका लागि गरिएको काम'],
+                        ['すると', 'कुनै काम वा घटना', 'त्यसपछि भएको नयाँ घटना'],
+                        ['その結果', 'काम, प्रयास वा घटना', 'त्यसबाट आएको परिणाम'],
+                        ['おかげで', 'सहयोगी कारण', 'राम्रो परिणाम'],
+                        ['せいで', 'नकारात्मक कारण', 'नराम्रो परिणाम']
+                    ],
+                    deepExamples: [
+                        {
+                            expr: '1. なぜなら — किनभने / यसको कारण के हो भने',
+                            before: 'एउटा विचार, निष्कर्ष वा दाबी आउँछ।',
+                            after: 'त्यो कुरा किन सही हो भन्ने कारण आउँछ।',
+                            jp: '日本語を勉強することは大切だ。なぜなら、日本で生活するときに役立つからだ。',
+                            ne: 'जापानी भाषा पढ्नु महत्त्वपूर्ण छ। किनभने जापानमा जीवन बिताउँदा यो उपयोगी हुन्छ।',
+                            tip: 'なぜなら पछाडिको भाग पढ्दा अगाडिको विचारको कारण भेटिन्छ।'
+                        },
+                        {
+                            expr: '2. そのため — त्यस कारणले / त्यसैले',
+                            before: 'कारण, समस्या वा परिस्थिति।',
+                            after: 'त्यसको परिणाम।',
+                            jp: '最近、外国人の観光客が増えている。そのため、ホテルの従業員が足りなくなっている。',
+                            ne: 'हाल विदेशी पर्यटकहरू बढिरहेका छन्। त्यस कारणले होटलका कर्मचारीहरू अपुग हुन थालेका छन्।',
+                            tip: 'そのため = कारणको परिणाम के भयो? | そこで = समस्या आएपछि समाधान गर्न के गरियो?'
+                        },
+                        {
+                            expr: '3. そこで — यस्तो अवस्थामा / त्यसैले त्यसका लागि',
+                            before: 'समस्या वा कठिन परिस्थिति।',
+                            after: 'समस्या समाधान गर्न गरिएको कदम।',
+                            jp: '高齢者が安全に歩けないという問題があった。そこで、会社は新しい靴を開発した。',
+                            ne: 'वृद्धवृद्धाहरूलाई सुरक्षित रूपमा हिँड्न नसक्ने समस्या थियो। यस्तो अवस्थामा कम्पनीले नयाँ जुत्ता विकास गर्‍यो।',
+                            tip: 'समस्या र समाधान (Problem → Solution) जोड्ने प्रमुख संकेत शब्द हो।'
+                        },
+                        {
+                            expr: '4. おかげで・せいで (सँगै सम्झनुहोस्)',
+                            before: 'おかげで = राम्रो कारण | せいで = नराम्रो कारण',
+                            after: 'おかげで = राम्रो परिणाम | せいで = नराम्रो परिणाम',
+                            jp: '先生のおかげで、試験に合格した。 / 雨のせいで、試合が中止になった。',
+                            ne: 'शिक्षकको सहयोगका कारण परीक्षामा पास भएँ। / पानी परेको कारण खेल रद्द भयो।',
+                            tip: 'せいで देखेपछि त्यसअघिको कारणले नराम्रो असर पारेको छ कि छैन जाँच्नुहोस्।'
+                        }
+                    ]
+                },
+                {
+                    id: 'clue-b',
+                    badge: 'CATEGORY B — 逆接・対比',
+                    shortLabel: 'Cat B: विपरीत र तुलना',
+                    title: 'B. विपरीत विचार देखाउने expressions',
+                    subtitle: 'मुख्य कुरा: अघिल्लो कुराभन्दा फरक वा उल्टा opinion',
+                    rows: [
+                        ['しかし', 'एउटा विचार वा तथ्य', 'त्यसको विपरीत विचार'],
+                        ['だが', 'एउटा तथ्य वा विचार', 'त्यसको विपरीत कुरा'],
+                        ['ところが', 'अपेक्षा गरिएको कुरा', 'सोचेभन्दा फरक वास्तविकता'],
+                        ['でも', 'एउटा विचार वा तथ्य', 'त्यसको विपरीत कुरा'],
+                        ['一方', 'एउटा पक्ष वा अवस्था', 'अर्को पक्ष वा अवस्था'],
+                        ['それに対して', 'पहिलो पक्षको अवस्था', 'तुलना गरिएको दोस्रो पक्ष'],
+                        ['反対に', 'एउटा दिशा वा अवस्था', 'ठीक उल्टो अवस्था'],
+                        ['～のに', 'अपेक्षा वा सामान्य परिस्थिति', 'त्यसको विपरीत परिणाम'],
+                        ['～にもかかわらず', 'बाधा वा विपरीत परिस्थिति', 'त्यसको बाबजुद भएको कुरा'],
+                        ['ただ', 'एउटा विचार वा निष्कर्ष', 'त्यसमा थपिएको सीमा वा अपवाद']
+                    ],
+                    deepExamples: [
+                        {
+                            expr: '1. しかし — तर / तथापि',
+                            before: 'एउटा विचार वा सकारात्मक कुरा।',
+                            after: 'त्यसको विपरीत वा फरक विचार।',
+                            jp: 'この店の商品は安い。しかし、品質はあまりよくない。',
+                            ne: 'यो पसलका सामान सस्ता छन्। तर गुणस्तर त्यति राम्रो छैन।',
+                            tip: 'しかし पछाडिको विचारले लेखकको वास्तविक धारणा देखाउन सक्छ।'
+                        },
+                        {
+                            expr: '2. ところが — तर अनपेक्षित रूपमा',
+                            before: 'हामीले अपेक्षा गरेको कुरा।',
+                            after: 'सोचेको भन्दा फरक घटना।',
+                            jp: '試験は簡単だと思っていた。ところが、実際はとても難しかった。',
+                            ne: 'परीक्षा सजिलो हुन्छ भन्ने सोचेको थिएँ। तर वास्तविकतामा एकदम गाह्रो रहेछ।',
+                            tip: 'しかし = सामान्य विरोध | ところが = अपेक्षा गरेको भन्दा फरक नतिजा।'
+                        },
+                        {
+                            expr: '3. 一方 — अर्कोतर्फ',
+                            before: 'एउटा व्यक्ति, समूह वा वस्तुको अवस्था।',
+                            after: 'अर्को पक्षको अवस्था वा तुलना।',
+                            jp: '都会では車を使う人が多い。一方、田舎では自転車を使う人が多い。',
+                            ne: 'सहरमा गाडी प्रयोग गर्ने मानिस धेरै छन्। अर्कोतर्फ, गाउँमा साइकल प्रयोग गर्ने मानिस धेरै छन्।',
+                            tip: '一方 देखेपछि दुई पक्षलाई तुलना गरी फरक के छ खोज्नुहोस्।'
+                        },
+                        {
+                            expr: '4. ～のに・～にもかかわらず',
+                            before: 'कुनै अपेक्षा, परिस्थिति वा बाधा।',
+                            after: 'त्यसको विपरीत भएको परिणाम।',
+                            jp: 'たくさん勉強したのに、試験に合格できなかった。 / 雨が降っているにもかかわらず、多くの人が集まった。',
+                            ne: 'धेरै पढे पनि परीक्षामा पास हुन सकिनँ। / पानी परिरहेको भए पनि धेरै मानिसहरू जम्मा भए।',
+                            tip: 'अपेक्षा र वास्तविक परिणामबीचको फरक खोज्नुहोस्।'
+                        },
+                        {
+                            expr: '5. ただ — तर एउटा कुरा / यद्यपि',
+                            before: 'सामान्य विचार वा सहमति।',
+                            after: 'त्यस विचारको सीमा, अपवाद वा थप सर्त।',
+                            jp: 'この方法は便利だ。ただ、少し時間がかかる。',
+                            ne: 'यो तरिका सुविधाजनक छ। तर अलिकति समय लाग्छ।',
+                            tip: 'मुख्य विचार अस्वीकार नगरी सानो सीमा थप्दा ただ प्रयोग हुन्छ।'
+                        }
+                    ]
+                },
+                {
+                    id: 'clue-c',
+                    badge: 'CATEGORY C — 例示',
+                    shortLabel: 'Cat C: उदाहरण प्रस्तुत',
+                    title: 'C. उदाहरण प्रस्तुत गर्ने expressions',
+                    subtitle: 'मुख्य कुरा: उदाहरण वा ठोस विवरण',
+                    rows: [
+                        ['例えば', 'सामान्य विचार वा विषय', 'एउटा वा धेरै उदाहरण'],
+                        ['～など', 'उदाहरणहरूको सूची', 'प्रायः थप सूची वा वाक्यको अन्त्य'],
+                        ['その一つに', 'सामान्य विषय वा धेरै विकल्प', 'तीमध्ये एउटा उदाहरण'],
+                        ['具体的には', 'सामान्य वा अस्पष्ट व्याख्या', 'विस्तृत र ठोस विवरण'],
+                        ['～といった', 'सामान्य समूह वा वर्ग', 'त्यसका प्रतिनिधि उदाहरणहरू'],
+                        ['～を例にすると', 'सामान्य विषय वा वर्ग', 'त्यसको उदाहरण र व्याख्या']
+                    ],
+                    deepExamples: [
+                        {
+                            expr: '1. 例えば — उदाहरणका लागि',
+                            before: 'सामान्य विचार वा विषय।',
+                            after: 'त्यसलाई बुझाउन उदाहरण।',
+                            jp: '日本には便利な交通機関が多い。例えば、新幹線や地下鉄、バスなどがある。',
+                            ne: 'जापानमा धेरै सुविधाजनक यातायातका साधनहरू छन्। उदाहरणका लागि, शिन्कानसेन, सबवे र बस आदि छन्।',
+                            tip: 'उदाहरण र लेखकको मुख्य विचार एउटै होइनन्। उदाहरणले मुख्य विचारलाई समर्थन गर्छ।'
+                        },
+                        {
+                            expr: '2. 具体的には — विशेष रूपमा भन्नुपर्दा',
+                            before: 'सामान्य वा छोटो व्याख्या।',
+                            after: 'ठोस विवरण, नाम, तरिका वा तथ्य।',
+                            jp: 'この会社は環境を守る活動をしている。具体的には、使い終わった商品を回収して再利用している。',
+                            ne: 'यो कम्पनीले वातावरण संरक्षण गर्ने काम गर्छ। विशेष रूपमा भन्नुपर्दा, प्रयोग भइसकेका सामानहरू संकलन गरेर पुनः प्रयोग गर्छ।',
+                            tip: 'विस्तृत जानकारी (Direct Info) सोध्ने प्रश्नमा उत्तर प्रायः 具体的には पछि भेटिन्छ।'
+                        },
+                        {
+                            expr: '3. その一つに — तीमध्ये एउटा',
+                            before: 'धेरै उपाय, कारण, समस्या वा उदाहरणको चर्चा।',
+                            after: 'तीमध्ये एउटा विशेष उदाहरण।',
+                            jp: '高齢者の生活を助ける方法はいくつかある。その一つに、歩きやすい靴を作ることがある。',
+                            ne: 'वृद्धवृद्धाहरूको जीवन सहज बनाउने केही उपायहरू छन्। तीमध्ये एउटा हिँड्न सजिलो जुत्ता बनाउनु हो।',
+                            tip: 'धेरै उपायमध्ये एउटा मात्र उदाहरण हो भन्ने बुझ्नुहोस्।'
+                        }
+                    ]
+                },
+                {
+                    id: 'clue-d',
+                    badge: 'CATEGORY D — 結論・意見',
+                    shortLabel: 'Cat D: निष्कर्ष र विचार',
+                    title: 'D. निष्कर्ष र लेखकको विचार देखाउने expressions',
+                    subtitle: 'मुख्य कुरा: लेखकले के भन्न खोजेका हुन्?',
+                    rows: [
+                        ['つまり', 'लामो व्याख्या वा उदाहरण', 'त्यसको छोटो सारांश'],
+                        ['要するに', 'धेरै विवरण वा विचार', 'मुख्य कुरा छोटकरीमा'],
+                        ['このように', 'उदाहरण, तथ्य वा व्याख्या', 'त्यसबाट निस्कने निष्कर्ष'],
+                        ['だから', 'कारण वा परिस्थिति', 'त्यसबाट निस्केको निष्कर्ष'],
+                        ['以上のことから', 'अघिका तथ्य र तर्कहरू', 'अन्तिम निष्कर्ष'],
+                        ['～と考えられる', 'तथ्य वा प्रमाण', 'त्यसबाट निकाल्न सकिने विचार'],
+                        ['～と思う / ～と感じる', 'कुनै विषय वा अनुभव', 'लेखकको व्यक्तिगत विचार / अनुभूति'],
+                        ['～てほしい / ～たらいい', 'समस्या वा आवश्यकता', 'लेखकको चाहना वा सुझाव'],
+                        ['～に違いない', 'प्रमाण वा आधार', 'लेखकको बलियो अनुमान'],
+                        ['～のではないだろうか', 'तथ्य वा समस्या', 'लेखकले प्रस्तुत गरेको सम्भावित विचार']
+                    ],
+                    deepExamples: [
+                        {
+                            expr: '1. つまり — अर्थात् / भन्नुको अर्थ',
+                            before: 'लामो व्याख्या, उदाहरण वा जानकारी।',
+                            after: 'त्यसको छोटो र सजिलो सारांश।',
+                            jp: 'この店では、客が自分で料理を選び、好きな量だけ食べることができる。つまり、自分の好みに合わせて食事ができるのだ。',
+                            ne: 'यो पसलमा ग्राहकले आफैँ खाना छानेर आफूलाई मन पर्ने मात्रामा खान सक्छन्। अर्थात्, आफ्नो रुचिअनुसार खाना खान सक्छन्।',
+                            tip: 'つまり पछाडिको कुरा अगाडिको व्याख्याको सारांश हुन्छ।'
+                        },
+                        {
+                            expr: '2. このように — यसरी / यस प्रकारले',
+                            before: 'उदाहरण, तथ्य वा विभिन्न घटनाहरू।',
+                            after: 'ती सबैलाई जोडेर निकालिएको निष्कर्ष वा सामान्य विचार।',
+                            jp: 'この会社は高齢者の意見を聞き、何度も靴を改良した。このように、利用する人の意見を聞くことは大切だ。',
+                            ne: 'यो कम्पनीले वृद्धवृद्धाहरूको विचार सुनेर पटक-पटक जुत्तामा सुधार गर्‍यो। यसरी प्रयोग गर्ने व्यक्तिको विचार सुन्नु महत्त्वपूर्ण हुन्छ।',
+                            tip: 'अन्तिम अनुच्छेदमा このように देखिएपछि लेखकको मुख्य सन्देश त्यहीँ हुन्छ।'
+                        },
+                        {
+                            expr: '3. 以上のことから — माथिका कुराहरूबाट',
+                            before: 'तथ्य, कारण, उदाहरण र व्याख्या।',
+                            after: 'ती सबैको आधारमा निकालिएको अन्तिम निष्कर्ष।',
+                            jp: '睡眠不足は集中力を低下させ、健康にも悪い影響を与える。以上のことから、十分な睡眠を取ることが大切だと言える。',
+                            ne: 'निद्रा नपुग्दा एकाग्रता घट्छ र स्वास्थ्यमा पनि नराम्रो असर पर्छ। माथिका कुराहरूबाट पर्याप्त निद्रा लिनु महत्त्वपूर्ण छ भन्न सकिन्छ।',
+                            tip: 'Main Theme वा लेखकको विचारसम्बन्धी प्रश्नमा अत्यन्त उपयोगी हुन्छ।'
+                        },
+                        {
+                            expr: '4. ～てほしい・～たらいい — चाहना वा सुझाव',
+                            before: 'समस्या, आवश्यकता वा परिस्थिति।',
+                            after: 'लेखकले चाहेको काम वा राम्रो हुने उपाय।',
+                            jp: '若い人にも伝統的な文化を知ってほしい。 / もっと多くの人が地域の活動に参加したらいい。',
+                            ne: 'म युवाहरूले पनि परम्परागत संस्कृति जानून् भन्ने चाहन्छु। / अझ धेरै मानिसहरू स्थानीय गतिविधिमा सहभागी भए राम्रो हुन्थ्यो।',
+                            tip: '～てほしい = कसैले केही गरिदियोस् भन्ने चाहना | ～たらいい = यस्तो गरे राम्रो हुन्छ भन्ने सुझाव।'
+                        }
+                    ]
+                },
+                {
+                    id: 'clue-e',
+                    badge: 'CATEGORY E — 考え方の変化',
+                    shortLabel: 'Cat E: सोचाइमा परिवर्तन',
+                    title: 'E. सोचाइमा परिवर्तन देखाउने expressions',
+                    subtitle: 'मुख्य कुरा: पहिले के सोच्थ्यो? अहिले के सोच्न थाल्यो?',
+                    rows: [
+                        ['最初は / 初めは', 'सुरुको अवस्था वा धारणा', 'सुरुमा के सोच्थ्यो वा कस्तो अवस्था थियो'],
+                        ['しかし、その後', 'पहिलेको सोचाइ वा घटना', 'त्यसपछि भएको परिवर्तन'],
+                        ['実は', 'पहिले थाहा नभएको वा अपेक्षा गरिएको कुरा', 'वास्तविकता वा नयाँ जानकारी'],
+                        ['ところが', 'अपेक्षा वा अनुमान', 'अप्रत्याशित घटना'],
+                        ['だんだん', 'पहिलेको अवस्था', 'क्रमशः भइरहेको परिवर्तन'],
+                        ['やはり', 'पहिलेको अनुमान वा विचार', 'अन्ततः सही ठहरिएको विचार'],
+                        ['それでも', 'कठिन परिस्थिति वा नकारात्मक घटना', 'त्यसका बाबजुद जारी रहेको काम वा विचार'],
+                        ['今では', 'विगतको अवस्था', 'अहिलेको अवस्था वा सोचाइ'],
+                        ['これからは', 'अहिलेसम्मको अवस्था', 'भविष्यमा गर्ने काम वा नयाँ सोचाइ']
+                    ],
+                    deepExamples: [
+                        {
+                            expr: '1. しかし、その後 — तर त्यसपछि',
+                            before: 'पहिलेको अवस्था वा सोचाइ।',
+                            after: 'त्यसपछि भएको परिवर्तन वा नयाँ अनुभव।',
+                            jp: '最初は、この仕事が嫌いだった。しかし、その後、仕事の楽しさが分かってきた。',
+                            ne: 'सुरुमा मलाई यो काम मन पर्दैनथ्यो। तर त्यसपछि कामको रमाइलोपन बुझ्न थालेँ।',
+                            tip: 'पहिलेको नकारात्मक सोच बदलिएर सकारात्मक भएको मोड देखाउँछ।'
+                        },
+                        {
+                            expr: '2. 実は — वास्तवमा',
+                            before: 'पहिलेको धारणा, अनुमान वा सामान्य जानकारी।',
+                            after: 'वास्तविकता वा नयाँ खुलासा।',
+                            jp: '彼は料理が苦手だと思っていた。実は、料理の専門学校を卒業していた。',
+                            ne: 'मलाई ऊ खाना बनाउन सिपालु छैन भन्ने लागेको थियो। वास्तवमा उसले कुकिङ कलेजबाट पढाइ पूरा गरेको रहेछ।',
+                            tip: 'पहिलेको गलत अनुमान सच्याएर वास्तविक तथ्य प्रस्तुत गर्छ।'
+                        },
+                        {
+                            expr: '3. 今では・これからは (विशेष रूपमा सम्झनुहोस्)',
+                            before: '今では = पहिले र अहिलेको तुलना | これからは = अहिले र भविष्यको तुलना',
+                            after: '今では = अहिलेको अवस्था | これからは = भविष्यको योजना वा निर्णय',
+                            jp: '昔は本を読むのが嫌いだったが、今では毎日読んでいる。 / 今までは車を使っていたが、これからは自転車を使おうと思う。',
+                            ne: 'पहिले किताब पढ्न मन पर्दैनथ्यो, तर अहिले हरेक दिन पढ्छु। / अहिलेसम्म गाडी प्रयोग गर्थें, तर अबदेखि साइकल प्रयोग गर्ने सोचमा छु।',
+                            tip: '最初は र 今では भेटिएमा पहिले र अहिलेको सोचाइ स्पष्ट छुट्याउनुहोस्।'
+                        }
+                    ]
+                },
+                {
+                    id: 'clue-f',
+                    badge: 'CATEGORY F — 目的・意図',
+                    shortLabel: 'Cat F: उद्देश्य र इरादा',
+                    title: 'F. उद्देश्य र इरादा देखाउने expressions',
+                    subtitle: 'मुख्य कुरा: किन गरियो? के गर्न चाहन्छ? अब के गर्ने योजना छ?',
+                    rows: [
+                        ['～ために', 'उद्देश्य वा लक्ष्य', 'उद्देश्य पूरा गर्न गरिने काम'],
+                        ['～ように', 'चाहेको अवस्था वा लक्ष्य', 'त्यो अवस्था हासिल गर्न गरिने काम'],
+                        ['～ことにした', 'निर्णय गर्नुअघिको परिस्थिति', 'निर्णय गरिएको काम'],
+                        ['～つもりだ', 'योजनाको सन्दर्भ', 'गर्ने वा नगर्ने मनसाय'],
+                        ['～たい', 'चाहना भएको काम', 'त्यसलाई पूरा गर्न चाहेको कुरा'],
+                        ['～てみよう', 'प्रयास गर्न चाहेको कुरा', 'प्रयास गर्ने काम'],
+                        ['～ようと思う', 'विचार वा परिस्थिति', 'गर्ने सोच वा निर्णय'],
+                        ['～ようとしている', 'सुरु गर्न लागेको काम वा प्रयास', 'गर्न खोजिरहेको काम'],
+                        ['～ことが重要だ', 'समस्या वा परिस्थिति', 'महत्त्वपूर्ण मानिएको काम'],
+                        ['～を目的として', 'कुनै गतिविधि वा योजनाको सन्दर्भ', 'त्यसको मुख्य उद्देश्य']
+                    ],
+                    deepExamples: [
+                        {
+                            expr: '1. ～ために — का लागि / उद्देश्यले (वा कारणले)',
+                            before: 'उद्देश्य वा लक्ष्य (वा कारण)।',
+                            after: 'त्यो उद्देश्य पूरा गर्न गरिएको काम (वा परिणाम)।',
+                            jp: '日本で働くために、日本語を勉強している。 / 大雨のために、試合が中止になった。',
+                            ne: 'जापानमा काम गर्नका लागि जापानी भाषा पढिरहेको छु। / ठूलो वर्षाका कारण खेल रद्द भयो।',
+                            tip: '～ために ले कारण पनि जनाउन सक्छ। वाक्यको सन्दर्भ हेर्नुपर्छ।'
+                        },
+                        {
+                            expr: '2. ～ように — यस्तो हुनका लागि / ताकि',
+                            before: 'हासिल गर्न चाहेको अवस्था वा लक्ष्य।',
+                            after: 'त्यो अवस्था हासिल गर्न गरिने प्रयास।',
+                            jp: '日本語が上手に話せるように、毎日練習している。',
+                            ne: 'जापानी राम्रोसँग बोल्न सकूँ भनेर हरेक दिन अभ्यास गरिरहेको छु।',
+                            tip: 'अवस्था/क्षमता हासिल गर्ने लक्ष्य देखाउन ～ように प्रयोग हुन्छ।'
+                        },
+                        {
+                            expr: '3. ～ことにした・～つもりだ・～ようと思う',
+                            before: 'परिस्थिति, समस्या वा भविष्यको योजना।',
+                            after: 'व्यक्तिले गरेको निर्णय वा गर्ने सोच।',
+                            jp: '健康のために、毎日歩くことにした。 / これからは、環境のことを考えて買い物をしようと思う。',
+                            ne: 'स्वास्थ्यका लागि हरेक दिन हिँड्ने निर्णय गरेँ। / अबदेखि वातावरणको बारेमा सोचेर किनमेल गर्ने विचार गरेको छु।',
+                            tip: 'लेखकको "अब के गर्ने विचार छ?" प्रश्नमा यी अभिव्यक्ति मुख्य संकेत हुन्।'
+                        }
+                    ]
+                }
+            ]
+        };
+
+        /* -------------------------------------------------------------------
+           APPLICATION STATE
+           ------------------------------------------------------------------- */
+        const STORAGE_KEY = 'kiran_sensei_jlpt_n3_guide_v2';
+        let activeSection = 'types';
+        let searchQuery = '';
+        let quickFilter = null; // null | 'saved' | 'unmastered'
+        let focusMode = false;
+        let recMode = false;
+        let markerMode = false;
+        let allExpanded = true;
+        let expandedIds = new Set();
+        let masteredIds = new Set();
+        let savedIds = new Set();
+
+        function getAllItemsFlat() {
+            const list = [];
+            Object.keys(DATA).forEach(sec => {
+                DATA[sec].forEach(item => list.push({ ...item, section: sec }));
+            });
+            return list;
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    masteredIds = new Set(parsed.mastered || []);
+                    savedIds = new Set(parsed.saved || []);
+                }
+            } catch (e) {
+                console.warn('Could not load saved state:', e);
+            }
+            // Start with all cards expanded by default
+            getAllItemsFlat().forEach(item => expandedIds.add(item.id));
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    mastered: Array.from(masteredIds),
+                    saved: Array.from(savedIds)
+                }));
+            } catch (e) {
+                console.warn('Could not persist state:', e);
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           NAVIGATION, FILTERING & UI CONTROLS
+           ------------------------------------------------------------------- */
+        function switchSection(sec) {
+            activeSection = sec;
+            quickFilter = null;
+            if (focusMode || recMode) {
+                expandedIds.clear();
+                const list = DATA[activeSection];
+                if (list && list.length) expandedIds.add(list[0].id);
+            }
+            updateTabStyles();
+            updateStatsUI();
+            renderContent();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !searchQuery);
+            renderContent();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            if (input) input.value = '';
+            handleSearch('');
+        }
+
+        function toggleQuickFilter(mode) {
+            quickFilter = (quickFilter === mode) ? null : mode;
+            updateTabStyles();
+            updateStatsUI();
+            renderContent();
+        }
+
+        function clearAllFilters() {
+            quickFilter = null;
+            clearSearch();
+            updateTabStyles();
+            updateStatsUI();
+            renderContent();
+        }
+
+        function toggleExpandAll() {
+            allExpanded = !allExpanded;
+            const allItems = getAllItemsFlat();
+            if (allExpanded) {
+                allItems.forEach(i => expandedIds.add(i.id));
+            } else {
+                expandedIds.clear();
+            }
+            const btnText = document.getElementById('expandBtnText');
+            if (btnText) btnText.textContent = allExpanded ? '↕ Collapse All' : '↕ Expand All';
+            renderContent();
+        }
+
+        function toggleFocusMode() {
+            focusMode = !focusMode;
+            const btn = document.getElementById('studyModeBtn');
+            if (btn) {
+                if (focusMode) {
+                    btn.className = 'rec-hide inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-sm cursor-pointer';
+                    btn.innerHTML = '<span>🎯 Focus ON</span>';
+                } else {
+                    btn.className = 'rec-hide inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-kiranRed hover:bg-kiranRedHover text-white text-xs font-bold transition-colors shadow-sm cursor-pointer';
+                    btn.innerHTML = '<span>📖 Study Mode</span>';
+                }
+            }
+            if (focusMode) {
+                expandedIds.clear();
+                const currentList = DATA[activeSection];
+                if (currentList && currentList.length) expandedIds.add(currentList[0].id);
+                allExpanded = false;
+            } else {
+                getAllItemsFlat().forEach(i => expandedIds.add(i.id));
+                allExpanded = true;
+            }
+            const btnText = document.getElementById('expandBtnText');
+            if (btnText) btnText.textContent = allExpanded ? '↕ Collapse All' : '↕ Expand All';
+            renderContent();
+        }
+
+        function toggleRecMode() {
+            recMode = !recMode;
+            document.body.classList.toggle('rec-mode', recMode);
+            const btn = document.getElementById('recModeBtn');
+            if (btn) {
+                if (recMode) {
+                    btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors shadow-sm ring-2 ring-rose-300/60 cursor-pointer';
+                    btn.innerHTML = '<span class="w-2 h-2 rounded-full bg-white animate-pulse"></span><span>REC ON</span>';
+                } else {
+                    btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-kiranNavyLight hover:bg-slate-700 border border-white/15 text-slate-100 text-xs font-bold transition-colors cursor-pointer';
+                    btn.innerHTML = '<span>🎬 REC Mode</span>';
+                }
+            }
+            if (recMode) {
+                // Auto-enable single-card slide view & teaching highlighter
+                focusMode = true;
+                if (!markerMode) toggleMarkerMode();
+                expandedIds.clear();
+                const currentList = DATA[activeSection];
+                if (currentList && currentList.length) expandedIds.add(currentList[0].id);
+                allExpanded = false;
+            } else {
+                focusMode = false;
+                if (markerMode) toggleMarkerMode();
+                getAllItemsFlat().forEach(i => expandedIds.add(i.id));
+                allExpanded = true;
+            }
+            renderContent();
+        }
+
+        function toggleMarkerMode() {
+            markerMode = !markerMode;
+            document.body.classList.toggle('marker-mode', markerMode);
+            const btn = document.getElementById('markerModeBtn');
+            if (btn) {
+                if (markerMode) {
+                    btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold transition-colors shadow-sm cursor-pointer';
+                    btn.innerHTML = '<span>🖍️ Marker ON</span>';
+                } else {
+                    btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-kiranNavyLight hover:bg-slate-700 border border-white/15 text-slate-100 text-xs font-bold transition-colors cursor-pointer';
+                    btn.innerHTML = '<span>🖍️ Marker</span>';
+                }
+            }
+        }
+
+        function stepTopic(delta) {
+            const list = DATA[activeSection] || [];
+            if (!list.length) return;
+            let currentIdx = list.findIndex(item => expandedIds.has(item.id));
+            if (currentIdx === -1) currentIdx = 0;
+            const nextIdx = currentIdx + delta;
+            if (nextIdx < 0 || nextIdx >= list.length) return;
+
+            expandedIds.clear();
+            expandedIds.add(list[nextIdx].id);
+            renderContent();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleCard(id) {
+            if (expandedIds.has(id)) {
+                expandedIds.delete(id);
+            } else {
+                if (focusMode || recMode) expandedIds.clear();
+                expandedIds.add(id);
+            }
+            renderContent();
+        }
+
+        function toggleMastered(id, event) {
+            if (event) event.stopPropagation();
+            if (masteredIds.has(id)) masteredIds.delete(id);
+            else masteredIds.add(id);
+            saveState();
+            updateStatsUI();
+            renderContent();
+        }
+
+        function toggleSaved(id, event) {
+            if (event) event.stopPropagation();
+            if (savedIds.has(id)) savedIds.delete(id);
+            else savedIds.add(id);
+            saveState();
+            updateStatsUI();
+            renderContent();
+        }
+
+        function requestResetProgress() {
+            const bar = document.getElementById('resetConfirmBar');
+            if (bar) bar.classList.remove('hidden');
+        }
+
+        function cancelResetProgress() {
+            const bar = document.getElementById('resetConfirmBar');
+            if (bar) bar.classList.add('hidden');
+        }
+
+        function confirmResetProgress() {
+            masteredIds.clear();
+            savedIds.clear();
+            saveState();
+            cancelResetProgress();
+            updateStatsUI();
+            renderContent();
+        }
+
+        function jumpToTopic(sec, id) {
+            closeTopicsModal();
+            activeSection = sec;
+            quickFilter = null;
+            if (searchQuery) {
+                const input = document.getElementById('searchInput');
+                if (input) input.value = '';
+                searchQuery = '';
+                const clearBtn = document.getElementById('clearSearchBtn');
+                if (clearBtn) clearBtn.classList.add('hidden');
+            }
+            if (focusMode || recMode) expandedIds.clear();
+            expandedIds.add(id);
+            updateTabStyles();
+            updateStatsUI();
+            renderContent();
+            setTimeout(() => {
+                const el = document.getElementById('card-' + id);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 60);
+        }
+
+        function openTopicsModal() {
+            const modal = document.getElementById('topicsModal');
+            const body = document.getElementById('topicsModalBody');
+            if (!modal || !body) return;
+
+            body.innerHTML = Object.keys(SECTIONS_META).map(secKey => {
+                const meta = SECTIONS_META[secKey];
+                const items = DATA[secKey];
+                return `
+                    <div>
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-kiranRed mb-2">${meta.title}</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${items.map(item => {
+                                const done = masteredIds.has(item.id);
+                                const saved = savedIds.has(item.id);
+                                return `
+                                    <button onclick="jumpToTopic('${secKey}', '${item.id}')" type="button"
+                                            class="text-left px-3 py-2 rounded-xl border ${done ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200 hover:border-kiranRed/40 hover:bg-rose-50/30'} transition-colors flex items-center justify-between gap-2 cursor-pointer">
+                                        <span class="text-xs font-semibold text-slate-800 truncate">${item.shortLabel}</span>
+                                        <span class="text-[11px] shrink-0">${saved ? '🔖' : ''} ${done ? '✅' : '→'}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeTopicsModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            const modal = document.getElementById('topicsModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+           UI STYLING & STATS RENDERING
+           ------------------------------------------------------------------- */
+        function updateTabStyles() {
+            Object.keys(SECTIONS_META).forEach(secKey => {
+                const btn = document.getElementById('tab-' + secKey);
+                if (!btn) return;
+                const isActive = (!quickFilter && activeSection === secKey);
+                if (isActive) {
+                    btn.className = 'section-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border bg-kiranRed text-white border-kiranRed shadow-sm transition-all cursor-pointer';
+                } else {
+                    btn.className = 'section-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300 transition-all cursor-pointer';
+                }
+            });
+
+            const savedBtn = document.getElementById('filterSavedBtn');
+            const unmasteredBtn = document.getElementById('filterUnmasteredBtn');
+            if (savedBtn) {
+                savedBtn.className = quickFilter === 'saved'
+                    ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500 bg-amber-500 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer'
+                    : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50/70 hover:bg-amber-100/70 text-amber-800 text-xs font-bold transition-colors cursor-pointer';
+            }
+            if (unmasteredBtn) {
+                unmasteredBtn.className = quickFilter === 'unmastered'
+                    ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-kiranRed bg-kiranRed text-white text-xs font-bold shadow-sm transition-colors cursor-pointer'
+                    : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50/70 hover:bg-rose-100/70 text-kiranRed text-xs font-bold transition-colors cursor-pointer';
+            }
+        }
+
+        function updateStatsUI() {
+            const total = getAllItemsFlat().length;
+            const mastered = masteredIds.size;
+            const remaining = Math.max(0, total - mastered);
+            const pct = total ? Math.round((mastered / total) * 100) : 0;
+
+            const progressText = document.getElementById('progressText');
+            const progressPctText = document.getElementById('progressPctText');
+            const progressBarFill = document.getElementById('progressBarFill');
+            const savedBadge = document.getElementById('savedCountBadge');
+            const remBadge = document.getElementById('remainingCountBadge');
+            const sectionLabel = document.getElementById('sectionStatusLabel');
+
+            if (progressText) progressText.textContent = `${mastered}/${total}`;
+            if (progressPctText) progressPctText.textContent = `${pct}%`;
+            if (progressBarFill) progressBarFill.style.width = `${pct}%`;
+            if (savedBadge) savedBadge.textContent = savedIds.size;
+            if (remBadge) remBadge.textContent = remaining;
+
+            // Right Sidebar Pass Meter
+            const sidebarPassPct = document.getElementById('sidebarPassPct');
+            const sidebarPassBar = document.getElementById('sidebarPassBar');
+            if (sidebarPassPct) sidebarPassPct.textContent = `${pct}% (${mastered}/${total})`;
+            if (sidebarPassBar) sidebarPassBar.style.width = `${pct}%`;
+
+            if (sectionLabel) {
+                if (quickFilter === 'saved') {
+                    sectionLabel.textContent = `🔖 Saved Bookmarks (${savedIds.size})`;
+                } else if (quickFilter === 'unmastered') {
+                    sectionLabel.textContent = `📌 बाँकी टपिकहरू (${remaining})`;
+                } else {
+                    sectionLabel.textContent = SECTIONS_META[activeSection].title;
+                }
+            }
+
+            renderSidebars();
+        }
+
+        function renderSidebars() {
+            // 1. Left Quick Jump Navigator for current section
+            const leftNavHeading = document.getElementById('leftNavHeading');
+            const leftNavCount = document.getElementById('leftNavCount');
+            const leftTopicNav = document.getElementById('leftTopicNav');
+            const currentItems = DATA[activeSection] || [];
+
+            if (leftNavHeading) leftNavHeading.textContent = SECTIONS_META[activeSection].navHeading;
+            if (leftNavCount) leftNavCount.textContent = currentItems.length;
+            if (leftTopicNav) {
+                leftTopicNav.innerHTML = currentItems.map(item => {
+                    const done = masteredIds.has(item.id);
+                    const saved = savedIds.has(item.id);
+                    return `
+                        <button onclick="jumpToTopic('${activeSection}', '${item.id}')" type="button"
+                                class="w-full text-left px-2.5 py-2 rounded-xl border text-xs font-semibold transition-all flex items-center justify-between gap-2 cursor-pointer ${
+                                    done
+                                        ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900 hover:bg-emerald-100/70'
+                                        : 'bg-slate-50/80 border-slate-200/80 text-slate-700 hover:border-kiranRed/40 hover:bg-rose-50/40'
+                                }">
+                            <span class="truncate">${item.shortLabel}</span>
+                            <span class="shrink-0 text-[11px]">${saved ? '🔖' : ''}${done ? '✅' : '›'}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            // 2. Left Section-by-Section Progress Breakdown
+            const leftSectionStats = document.getElementById('leftSectionStats');
+            if (leftSectionStats) {
+                leftSectionStats.innerHTML = Object.keys(SECTIONS_META).map(secKey => {
+                    const meta = SECTIONS_META[secKey];
+                    const items = DATA[secKey];
+                    const doneCount = items.filter(i => masteredIds.has(i.id)).length;
+                    const secPct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+                    const isCurrent = (!quickFilter && activeSection === secKey);
+                    return `
+                        <button onclick="switchSection('${secKey}')" type="button" class="w-full text-left group cursor-pointer">
+                            <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                                <span class="${isCurrent ? 'text-kiranRed' : 'text-slate-700 group-hover:text-kiranRed'} transition-colors truncate">${meta.shortTitle}</span>
+                                <span class="text-slate-500 shrink-0">${doneCount}/${items.length}</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full ${isCurrent ? 'bg-kiranRed' : 'bg-slate-400 group-hover:bg-kiranRed/70'} rounded-full transition-all duration-300" style="width: ${secPct}%"></div>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            // 3. Right Live Saved Bookmarks List
+            const rightSavedCount = document.getElementById('rightSavedCount');
+            const rightSavedList = document.getElementById('rightSavedList');
+            const savedItems = getAllItemsFlat().filter(i => savedIds.has(i.id));
+
+            if (rightSavedCount) rightSavedCount.textContent = savedItems.length;
+            if (rightSavedList) {
+                if (savedItems.length === 0) {
+                    rightSavedList.innerHTML = `
+                        <p class="text-[11px] text-slate-400 italic py-1">
+                            कुनै टपिक Saved छैन। कार्डको 🔖 आइकनमा क्लिक गरी सुरक्षित गर्नुहोस्।
+                        </p>
+                    `;
+                } else {
+                    rightSavedList.innerHTML = savedItems.map(item => `
+                        <button onclick="jumpToTopic('${item.section}', '${item.id}')" type="button"
+                                class="w-full text-left px-2.5 py-2 rounded-xl bg-amber-50/70 hover:bg-amber-100/70 border border-amber-200/80 text-amber-950 font-semibold transition-colors flex items-center justify-between gap-2 cursor-pointer">
+                            <span class="truncate text-[11px]">${item.shortLabel}</span>
+                            <span class="text-[10px] text-amber-700 shrink-0">→</span>
+                        </button>
+                    `).join('');
+                }
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           MAIN CONTENT RENDERER
+           ------------------------------------------------------------------- */
+        function itemMatchesSearch(item, q) {
+            if (!q) return true;
+            return JSON.stringify(item).toLowerCase().includes(q);
+        }
+
+        function renderCardBody(item) {
+            const parts = [];
+
+            // Question Patterns (Japanese pills)
+            if (item.patterns && item.patterns.length) {
+                parts.push(`
+                    <div>
+                        <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-kiranRed mb-2">जापानी प्रश्नका ढाँचाहरू (Question Patterns)</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${item.patterns.map(p => `<span class="hl-target jp-pill px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800">${p}</span>`).join('')}
+                        </div>
+                    </div>
+                `);
+            }
+
+            // What is tested / formula box
+            if (item.tested) {
+                parts.push(`
+                    <div class="hl-target p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong class="text-kiranRed">के जाँचिन्छ / मुख्य सूत्र:</strong> ${item.tested}
+                    </div>
+                `);
+            }
+
+            // Clue pills
+            if (item.clues && item.clues.length) {
+                parts.push(`
+                    <div>
+                        <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-kiranRed mb-2">मुख्य संकेत शब्दहरू (Key Clues)</h4>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${item.clues.map(c => `<span class="hl-target jp-pill px-2.5 py-1 rounded-lg bg-rose-50/80 border border-rose-200/80 text-kiranRed text-xs font-bold">${c}</span>`).join('')}
+                        </div>
+                    </div>
+                `);
+            }
+
+            // Step-by-step list
+            if (item.steps && item.steps.length) {
+                parts.push(`
+                    <div>
+                        <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-kiranRed mb-2">${item.stepsTitle || 'हल गर्ने चरणहरू'}</h4>
+                        <div class="space-y-1.5">
+                            ${item.steps.map((st, idx) => `
+                                <div class="hl-target flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm text-slate-700">
+                                    <span class="w-5 h-5 rounded-full bg-kiranNavy text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                                    <span class="leading-relaxed">${st}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `);
+            }
+
+            // Side-by-side comparison cards (Patterns 1 & 4)
+            if (item.compare) {
+                parts.push(`
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <h4 class="text-xs font-extrabold text-kiranRed mb-2">${item.compare.leftTitle}</h4>
+                            <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+                                ${item.compare.leftItems.map(li => `<li>${li}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <h4 class="text-xs font-extrabold text-kiranNavy mb-2">${item.compare.rightTitle}</h4>
+                            <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+                                ${item.compare.rightItems.map(li => `<li>${li}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `);
+            }
+
+            // Problem -> Solution Table (Pattern 3)
+            if (item.tableHeaders && item.tableRows) {
+                parts.push(`
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-kiranNavy text-white">
+                                    ${item.tableHeaders.map(h => `<th class="px-3 py-2.5 font-bold">${h}</th>`).join('')}
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                ${item.tableRows.map(row => `
+                                    <tr class="hl-target hover:bg-slate-50">
+                                        <td class="px-3 py-2 font-bold text-kiranRed jp-pill whitespace-nowrap">${row[0]}</td>
+                                        <td class="px-3 py-2 text-slate-700">${row[1]}</td>
+                                        <td class="px-3 py-2 text-emerald-800 font-medium">${row[2]}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `);
+            }
+
+            // Examples list
+            if (item.examples && item.examples.length) {
+                parts.push(`
+                    <div>
+                        <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-kiranRed mb-2">गद्यांशका उदाहरणहरू (Examples)</h4>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                            ${item.examples.map(ex => `
+                                <li class="hl-target flex items-start gap-2 p-2.5 rounded-xl bg-slate-50/90 border border-slate-200/80 leading-relaxed">
+                                    <span class="text-kiranRed font-bold shrink-0">•</span>
+                                    <span class="jp-pill">${ex}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `);
+            }
+
+            // Common Pitfalls inside Question Types
+            if (item.pitfalls && item.pitfalls.length) {
+                parts.push(`
+                    <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1.5">
+                        <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-kiranRed">⚠️ मुख्य पासोहरू (Common Pitfalls)</h4>
+                        <ul class="space-y-1 text-xs sm:text-sm text-rose-950 list-disc pl-4">
+                            ${item.pitfalls.map(pf => `<li>${pf}</li>`).join('')}
+                        </ul>
+                    </div>
+                `);
+            }
+
+            // Dedicated Trap Detail + Safe Strategy (Section 3: Pitfalls)
+            if (item.trapDetail || item.safeTip) {
+                parts.push(`
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${item.trapDetail ? `
+                            <div class="p-3.5 rounded-xl bg-rose-50/80 border border-rose-200">
+                                <div class="text-[11px] font-extrabold uppercase tracking-wider text-kiranRed mb-1">❌ पासोको उदाहरण (The Trap)</div>
+                                <p class="text-xs sm:text-sm text-rose-950 leading-relaxed jp-pill">${item.trapDetail}</p>
+                            </div>
+                        ` : ''}
+                        ${item.safeTip ? `
+                            <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
+                                <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 mb-1">✅ बच्ने उपाय (How to Avoid)</div>
+                                <p class="text-xs sm:text-sm text-emerald-950 leading-relaxed jp-pill">${item.safeTip}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `);
+            }
+
+            // Context Clues Before/After Table + Deep Examples (Section 4: Clues A–F)
+            if (item.rows && item.rows.length) {
+                parts.push(`
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-kiranNavy text-white">
+                                    <th class="px-3 py-2.5 font-bold">Expression</th>
+                                    <th class="px-3 py-2.5 font-bold">⬅️ अगाडि कस्तो कुरा आउँछ?</th>
+                                    <th class="px-3 py-2.5 font-bold">➡️ पछाडि कस्तो कुरा आउँछ?</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                ${item.rows.map(r => `
+                                    <tr class="hl-target hover:bg-slate-50">
+                                        <td class="px-3 py-2 font-extrabold text-kiranRed jp-pill whitespace-nowrap">${r[0]}</td>
+                                        <td class="px-3 py-2 text-slate-700">${r[1]}</td>
+                                        <td class="px-3 py-2 text-slate-900 font-medium">${r[2]}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `);
+            }
+
+            if (item.deepExamples && item.deepExamples.length) {
+                parts.push(`
+                    <div class="space-y-3">
+                        <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-kiranRed">विस्तृत उदाहरण र 読解 टिप्स</h4>
+                        ${item.deepExamples.map(ex => `
+                            <div class="hl-target p-3.5 rounded-xl bg-slate-50/90 border border-slate-200 space-y-2">
+                                <div class="text-xs sm:text-sm font-extrabold text-kiranRed jp-pill">${ex.expr}</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                    <div class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200">
+                                        <span class="font-bold text-slate-500">⬅️ अगाडि:</span> <span class="text-slate-800">${ex.before}</span>
+                                    </div>
+                                    <div class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200">
+                                        <span class="font-bold text-slate-500">➡️ पछाडि:</span> <span class="text-slate-800">${ex.after}</span>
+                                    </div>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-white border-l-4 border-kiranRed space-y-1">
+                                    <p class="jp-pill text-xs sm:text-sm font-bold text-slate-900">${ex.jp}</p>
+                                    <p class="text-xs text-slate-600">नेपाली अर्थ: ${ex.ne}</p>
+                                </div>
+                                ${ex.tip ? `<p class="text-xs text-amber-900 bg-amber-50/80 border border-amber-200/80 rounded-lg px-2.5 py-1.5">💡 <strong>टिप:</strong> ${ex.tip}</p>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                `);
+            }
+
+            // Left-bordered Nepali explanation / Golden Tip box
+            if (item.tip) {
+                parts.push(`
+                    <div class="hl-target p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 border-l-4 border-l-kiranRed">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-kiranRed mb-1">💡 नेपाली व्याख्या र ध्यान दिनुपर्ने कुरा</div>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.tip}</p>
+                    </div>
+                `);
+            }
+
+            return parts.join('');
+        }
+
+        function renderContent() {
+            const container = document.getElementById('contentArea');
+            const emptyState = document.getElementById('emptyState');
+            if (!container || !emptyState) return;
+
+            let items = [];
+            if (searchQuery || quickFilter) {
+                items = getAllItemsFlat().filter(item => {
+                    if (quickFilter === 'saved' && !savedIds.has(item.id)) return false;
+                    if (quickFilter === 'unmastered' && masteredIds.has(item.id)) return false;
+                    return itemMatchesSearch(item, searchQuery);
+                });
+            } else {
+                items = (DATA[activeSection] || []).map(item => ({ ...item, section: activeSection }));
+            }
+
+            if (items.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            // Optional intro banner for Context Clues section when browsing normally
+            let introHtml = '';
+            if (!searchQuery && !quickFilter && activeSection === 'clues') {
+                introHtml = `
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 animate-card">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-kiranRed text-[11px] font-extrabold">文脈を理解するためのサイン (Context Clues)</span>
+                        </div>
+                        <h2 class="text-base sm:text-lg font-extrabold text-kiranRed">JLPT N3 読解: यी expressions भन्दा अगाडि र पछाडि कस्तो कुरा आउँछ?</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            読解 पढ्दा संकेत शब्द देख्नेबित्तिकै त्यसको अगाडि र पछाडिको सम्बन्ध बुझ्न सकिन्छ। (याद गर्नुहोस्: यी सामान्य ढाँचा हुन्, वाक्यको सन्दर्भ पनि हेर्नुपर्छ।)
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3.5 text-xs">
+                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">💡 <strong class="text-kiranRed jp-pill">「なぜなら」</strong> देखियो भने त्यसपछि <strong>कारण</strong> आउँछ।</div>
+                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">💡 <strong class="text-kiranRed jp-pill">「その結果」</strong> देखियो भने त्यसपछि <strong>परिणाम</strong> आउँछ।</div>
+                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">💡 <strong class="text-kiranRed jp-pill">「しかし」</strong> देखियो भने त्यसपछि <strong>फरक/उल्टो विचार</strong> आउन सक्छ।</div>
+                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">💡 <strong class="text-kiranRed jp-pill">「例えば」</strong> देखियो भने त्यसपछि <strong>उदाहरण</strong> आउँछ।</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = introHtml + items.map(item => {
+                const isOpen = expandedIds.has(item.id);
+                const isDone = masteredIds.has(item.id);
+                const isSaved = savedIds.has(item.id);
+
+                return `
+                    <article id="card-${item.id}" class="bg-white rounded-2xl border ${isDone ? 'border-emerald-300/90' : 'border-slate-200'} shadow-sm overflow-hidden animate-card transition-all">
+                        <!-- Card Header -->
+                        <div onclick="toggleCard('${item.id}')" class="p-4 sm:p-5 cursor-pointer hover:bg-slate-50/70 transition-colors flex items-start justify-between gap-3">
+                            <div class="min-w-0 flex-1">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700 jp-pill mb-2">
+                                    ${item.badge}
+                                </span>
+                                <h3 class="text-base sm:text-lg font-extrabold text-kiranRed leading-snug">
+                                    ${item.title}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                                    ${item.subtitle}
+                                </p>
+                            </div>
+
+                            <!-- Action Buttons (Mastered, Bookmark, Chevron) -->
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="toggleMastered('${item.id}', event)" type="button"
+                                        title="${isDone ? 'Mastered' : 'Mark as Mastered'}"
+                                        class="px-2.5 py-1.5 rounded-lg border text-xs font-bold transition-colors cursor-pointer ${
+                                            isDone
+                                                ? 'bg-emerald-600 border-emerald-600 text-white'
+                                                : 'bg-white border-slate-200 text-slate-600 hover:border-emerald-400 hover:text-emerald-700'
+                                        }">
+                                    ${isDone ? '✓ पूरा' : '○ अध्ययन'}
+                                </button>
+                                <button onclick="toggleSaved('${item.id}', event)" type="button"
+                                        title="${isSaved ? 'Remove Bookmark' : 'Save Bookmark'}"
+                                        class="w-8 h-8 rounded-lg border flex items-center justify-center text-sm transition-colors cursor-pointer ${
+                                            isSaved
+                                                ? 'bg-amber-50 border-amber-300 text-amber-600'
+                                                : 'bg-white border-slate-200 text-slate-400 hover:text-amber-600 hover:border-amber-300'
+                                        }">
+                                    ${isSaved ? '🔖' : '☆'}
+                                </button>
+                                <button type="button" aria-label="Toggle section"
+                                        class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-transform ${isOpen ? 'rotate-180' : ''}">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Collapsible Card Body -->
+                        ${isOpen ? `
+                            <div class="px-4 sm:px-5 pb-5 pt-3 border-t border-slate-100 space-y-4">
+                                ${renderCardBody(item)}
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).join('');
+
+            // Update Slide Navigation Bar visibility & counter
+            const slideNavBar = document.getElementById('slideNavBar');
+            const prevBtn = document.getElementById('prevTopicBtn');
+            const nextBtn = document.getElementById('nextTopicBtn');
+            const slideCounter = document.getElementById('slideCounterText');
+
+            const showSlideNav = (focusMode || recMode) && !searchQuery && !quickFilter && items.length > 1;
+            if (slideNavBar) {
+                slideNavBar.classList.toggle('hidden', !showSlideNav);
+                if (showSlideNav) {
+                    const activeIdx = Math.max(0, items.findIndex(i => expandedIds.has(i.id)));
+                    if (slideCounter) slideCounter.textContent = `${activeIdx + 1} / ${items.length}`;
+                    if (prevBtn) prevBtn.disabled = activeIdx <= 0;
+                    if (nextBtn) nextBtn.disabled = activeIdx >= items.length - 1;
+                }
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           INIT & KEYBOARD / MARKER LISTENERS
+           ------------------------------------------------------------------- */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            updateTabStyles();
+            updateStatsUI();
+            renderContent();
+
+            // Click-to-highlight delegation when Marker Mode is ON
+            const contentArea = document.getElementById('contentArea');
+            if (contentArea) {
+                contentArea.addEventListener('click', (e) => {
+                    if (!markerMode) return;
+                    const target = e.target.closest('.hl-target');
+                    if (target) {
+                        e.stopPropagation();
+                        target.classList.toggle('hl-marked');
+                    }
+                });
+            }
+
+            // Keyboard Arrow Navigation in Focus / REC Mode
+            window.addEventListener('keydown', (e) => {
+                if (!(focusMode || recMode)) return;
+                const tag = document.activeElement && document.activeElement.tagName;
+                if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    stepTopic(1);
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    stepTopic(-1);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
